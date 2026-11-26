@@ -1,9 +1,28 @@
+<!doctype html>
+<html lang="tr">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pıtı'nın Işık Ormanı</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="3–6 yaş için sesli, kaybetmesiz bir oyun: ateşböceği Pıtı ile orman arkadaşlarına yardım et.">
+<meta name="theme-color" content="#121638">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Işık Ormanı">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700&display=swap">
+<style>
+/* Temel sıfırlama: tam ekran (ana ekran) kullanımında çentik ve alt çubuktan uzak dur */
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#121638}
+body{margin:0;font-size:14px;overscroll-behavior:none;touch-action:manipulation}
+img{max-width:100%}
+</style>
 <style>
 /* Layout: tek ekranlık gece ormanı — üstte durum çubuğu, ortada sahne, altta anlatıcı Pıtı. Bilerek tek temalı (gece). */
 :root{
@@ -189,7 +208,8 @@ button:focus-visible{outline:4px solid var(--glow);outline-offset:3px}
 @media (max-height:620px){ .piti{width:64px;height:64px} .replay{width:50px;height:50px} .friend{font-size:80px} .scene{gap:10px} }
 @media (prefers-reduced-motion:reduce){ *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important} }
 </style>
-
+</head>
+<body>
 <div class="sky" aria-hidden="true">
   <div class="dawn"></div>
   <svg class="trees" viewBox="0 0 400 140" preserveAspectRatio="none">
@@ -897,3 +917,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') panel.hidden
 updatePills(); setLit();
 })();
 </script>
+
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
