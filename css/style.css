@@ -1,0 +1,221 @@
+/* Pıtı'nın Işık Ormanı — tek ekranlık gece ormanı: üstte durum çubuğu, ortada sahne, altta anlatıcı Pıtı. Bilerek tek temalı (gece). */
+:root{
+  --night:#121638; --night-2:#1e2457; --moss:#1d3f3a; --card:#2a316e; --card-hi:#3a4290;
+  --glow:#ffd56b; --glow-hot:#fff3c4; --ink:#fff8e7; --ink-soft:#c9cbef; --line:#2b2140;
+  --rose:#ff8fa3; --mint:#7ee0c3;
+  --display:"Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Nunito", "Segoe UI", system-ui, sans-serif;
+  --lit:0;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{height:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--night)}
+body{height:100%;margin:0;background:var(--night);color:var(--ink);font-family:var(--body);font-size:14px;overflow:hidden;
+  overscroll-behavior:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0}
+button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--glow);outline-offset:3px}
+svg{display:block}
+
+/* ---------- gökyüzü ---------- */
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(120% 80% at 50% 110%, var(--moss) 0%, var(--night-2) 45%, var(--night) 100%)}
+.sky .dawn{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 100%, rgba(255,213,107,.38), rgba(255,143,163,.12) 50%, transparent 75%);
+  opacity:calc(var(--lit) / 12);transition:opacity 1.5s ease}
+.star{position:absolute;border-radius:50%;background:var(--ink);opacity:.6;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.fly{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px 4px rgba(255,213,107,.6);opacity:0;animation:drift 9s ease-in-out infinite}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}20%{opacity:.9}50%{transform:translate(30px,-40px)}80%{opacity:.8}100%{transform:translate(-20px,-90px);opacity:0}}
+.trees{position:absolute;left:0;right:0;bottom:0;width:100%;height:30%;pointer-events:none}
+
+/* ---------- iskelet ---------- */
+.app{position:relative;z-index:1;height:100%;display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);
+  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));max-width:920px;margin:0 auto}
+.top{display:flex;align-items:center;gap:8px;padding-block:10px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--glow);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(42,49,110,.75);
+  font-family:var(--display);font-weight:700;font-size:1rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mini-lantern{display:inline-block;width:12px;height:16px;border-radius:45% 45% 40% 40%;background:radial-gradient(circle at 50% 40%, var(--glow-hot), var(--glow) 60%, #f0a43a);box-shadow:0 0 8px rgba(255,213,107,.7)}
+.iconbtn{width:44px;height:44px;flex:none;border-radius:50%;background:rgba(42,49,110,.75);display:grid;place-items:center}
+.iconbtn svg{width:22px;height:22px}
+.grown{padding:9px 12px;border-radius:999px;border:2px solid var(--card-hi);font-weight:700;font-size:.85rem;color:var(--ink-soft);flex:none}
+.back{width:44px;height:44px;flex:none;border-radius:50%;background:rgba(42,49,110,.85);font-family:var(--display);font-size:1.8rem;line-height:1;display:grid;place-items:center;padding-bottom:4px}
+
+.stage{position:relative;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.stage::-webkit-scrollbar{display:none}
+.scene{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-block:8px 16px;text-align:center}
+.scene-top{justify-content:flex-start}
+.q{font-family:var(--display);font-weight:800;font-size:clamp(1.45rem,5vw,2.1rem);line-height:1.1;text-wrap:balance;margin:0}
+.sub{color:var(--ink-soft);font-size:1rem;margin:0;max-width:36ch;text-wrap:balance}
+
+/* ---------- anlatıcı ---------- */
+.narrator{display:flex;align-items:flex-end;gap:10px;padding-block:6px 14px}
+.piti{width:84px;height:84px;flex:none;filter:drop-shadow(0 0 14px rgba(255,213,107,.55));animation:hover 3s ease-in-out infinite}
+.piti svg,.hero-piti svg{width:100%;height:100%}
+.piti .wing,.hero-piti .wing{transform-origin:40px 30px;animation:flap .18s ease-in-out infinite alternate}
+.piti .tail{animation:pulse 2s ease-in-out infinite}
+.piti .mouth{transform-box:fill-box;transform-origin:center}
+.piti.talk .mouth{animation:talk .25s ease-in-out infinite alternate}
+@keyframes hover{50%{transform:translateY(-6px)}}
+@keyframes flap{to{transform:scaleY(.55)}}
+@keyframes talk{to{transform:scaleY(2)}}
+@keyframes pulse{50%{fill:var(--glow-hot)}}
+.bubble{flex:1;min-width:0;background:var(--ink);color:#1d1a3a;border-radius:22px 22px 22px 6px;padding:11px 15px;
+  font-family:var(--display);font-weight:600;font-size:clamp(.98rem,3.3vw,1.15rem);line-height:1.3;min-height:54px;display:flex;align-items:center}
+.replay{flex:none;width:58px;height:58px;border-radius:50%;background:var(--glow);color:#1d1a3a;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(255,213,107,.18)}
+.replay svg{width:28px;height:28px}
+
+/* ---------- butonlar ---------- */
+.big{font-family:var(--display);font-weight:800;font-size:1.55rem;padding:12px 38px;border-radius:999px;background:var(--glow);color:#1d1a3a;
+  box-shadow:0 6px 0 #c7962a, 0 0 40px rgba(255,213,107,.4);transition:transform .1s;display:inline-flex;align-items:center;gap:10px;justify-content:center}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #c7962a}
+.big.alt{background:var(--card-hi);color:var(--ink);font-size:1.25rem;box-shadow:0 6px 0 #252b66}
+.btn-ic svg{width:34px;height:34px}
+.home-btns{display:flex;flex-direction:column;gap:16px;align-items:center}
+.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:640px}
+.choice{width:clamp(96px,27vw,148px);padding:10px 6px 10px;border-radius:26px;background:var(--card);border:3px solid transparent;
+  display:grid;justify-items:center;gap:4px;transition:transform .15s, opacity .2s, border-color .2s}
+.choice:active{transform:scale(.95)}
+.choice .ic{font-size:clamp(40px,11vw,56px);line-height:1.1}
+.choice .ic svg{width:clamp(60px,17vw,84px);height:clamp(60px,17vw,84px)}
+.choice .lb{font-family:var(--display);font-weight:700;font-size:clamp(.92rem,3.1vw,1.1rem);line-height:1.15}
+.choices.four{max-width:420px}
+.choices.four .choice{width:clamp(120px,40vw,148px)}
+.choice.yes{border-color:var(--mint);background:var(--card-hi);transform:scale(1.05)}
+.choice.nope{opacity:.4;animation:wiggle .4s}
+@keyframes wiggle{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+
+/* ---------- ana sayfa ---------- */
+.hero-piti{width:min(42vw,200px);aspect-ratio:1;filter:drop-shadow(0 0 40px rgba(255,213,107,.7));animation:hover 3s ease-in-out infinite}
+.title{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,9vw,3.8rem);line-height:.95;margin:0;color:var(--glow);text-shadow:0 0 30px rgba(255,213,107,.45);text-wrap:balance}
+
+/* ---------- harita ---------- */
+.map{width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px;padding-bottom:20px}
+.chapter{border-radius:28px;padding:12px 10px 16px;background:linear-gradient(180deg, color-mix(in srgb, var(--tint) 55%, transparent), color-mix(in srgb, var(--tint) 18%, transparent))}
+.chapter.locked{opacity:.55}
+.ch-head{display:flex;align-items:baseline;justify-content:center;gap:8px;font-family:var(--display);margin-bottom:6px}
+.ch-head b{font-size:1.25rem;font-weight:800}
+.ch-head span{font-size:.85rem;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase}
+.trail{display:flex;flex-direction:column;gap:4px}
+.node-row{display:flex}
+.node{position:relative;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#2a2f63;border:3px solid #4b5196;
+  font-family:var(--display);font-weight:800;font-size:1.35rem;color:var(--ink-soft);transition:transform .15s}
+.node:not([disabled]):active{transform:scale(.94)}
+.node .badge-ic{position:absolute;right:-6px;bottom:-4px;width:32px;height:32px;border-radius:50%;background:#1d2250;display:grid;place-items:center;border:2px solid #4b5196}
+.node .badge-ic svg{width:22px;height:22px}
+.node.done{background:radial-gradient(circle at 50% 40%, var(--glow-hot), var(--glow) 55%, #f0a43a);border-color:#f0c060;color:#5a3a10;box-shadow:0 0 22px 6px rgba(255,213,107,.45)}
+.node.current{background:var(--card-hi);border-color:var(--glow);color:var(--ink);animation:call 1.6s ease-in-out infinite}
+.node.locked{opacity:.5}
+@keyframes call{50%{box-shadow:0 0 0 10px rgba(255,213,107,.18), 0 0 30px rgba(255,213,107,.6)}}
+.node .here{position:absolute;top:-34px;left:50%;width:44px;height:44px;margin-left:-22px;animation:hover 2s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(255,213,107,.6))}
+
+/* ---------- arkadaş ---------- */
+.friend-wrap{position:relative;display:grid;place-items:center}
+.friend .char{width:clamp(130px,36vw,190px);height:auto}
+.friend.sm .char{width:clamp(96px,26vw,130px)}
+.friend.cheer .char{animation:cheer .6s ease 2}
+@keyframes cheer{40%{transform:translateY(-18px) rotate(-6deg)}70%{transform:translateY(0) rotate(4deg)}}
+.heart{position:absolute;top:-6px;left:-10px;font-size:44px;animation:pop .4s ease}
+@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.25)}}
+
+/* ---------- nefes ---------- */
+.breath-area{display:grid;place-items:center;gap:12px}
+.balloon{width:140px;height:140px;border-radius:50%;touch-action:none;display:grid;place-items:center;position:relative;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%, #ffd0da, var(--bal,#ff8fa3) 55%, #d9607a);box-shadow:0 0 40px rgba(255,143,163,.45);will-change:transform}
+.balloon::after{content:"";position:absolute;bottom:-14px;left:50%;margin-left:-8px;border:8px solid transparent;border-top:12px solid #d9607a}
+.balloon .n{font-family:var(--display);font-weight:800;font-size:2.8rem;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.dots{display:flex;gap:10px;justify-content:center}
+.dot{width:22px;height:22px;border-radius:50%;background:#3b4178;border:3px solid #5a609b;transition:all .3s}
+.dot.on{background:var(--glow);border-color:var(--glow-hot);box-shadow:0 0 14px rgba(255,213,107,.7)}
+.hint-label{font-family:var(--display);font-weight:700;font-size:1.2rem;color:var(--glow);min-height:1.6em}
+
+/* ---------- ışık şarkısı ---------- */
+.mushrooms{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:8px;width:100%;max-width:560px;align-items:end}
+.mush{display:grid;justify-items:center;padding:6px 0;border-radius:20px}
+.mush .cap{width:clamp(56px,17vw,100px);aspect-ratio:2/1.15;border-radius:100px 100px 18px 18px;background:var(--c);opacity:.45;position:relative;transition:opacity .15s, box-shadow .15s, transform .15s}
+.mush .cap::before,.mush .cap::after{content:"";position:absolute;width:16%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.75);top:30%;left:22%}
+.mush .cap::after{left:60%;top:18%;width:12%}
+.mush .stem{width:clamp(20px,6vw,34px);height:clamp(26px,8vw,44px);background:#efe6d2;border-radius:0 0 12px 12px;opacity:.6}
+.mush.on .cap{opacity:1;box-shadow:0 0 40px 14px var(--c);transform:scale(1.1)}
+.mush.hint .cap{animation:hintp 1s ease-in-out infinite}
+@keyframes hintp{50%{opacity:.95;transform:scale(1.06)}}
+.progress{display:flex;gap:8px;justify-content:center;min-height:20px}
+.progress i{width:16px;height:16px;border-radius:50%;background:#3b4178}
+.progress i.on{background:var(--mint)}
+
+/* ---------- paylaşım ---------- */
+.basket{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;min-height:58px;max-width:380px;padding:8px 14px;border-radius:26px;
+  background:rgba(120,80,40,.45);border:3px dashed rgba(255,213,107,.4)}
+.basket .item{width:40px;height:40px}
+.basket .empty{font-family:var(--display);color:var(--ink-soft);font-size:1rem;align-self:center}
+.plates{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:640px}
+.plate{width:clamp(100px,28vw,148px);border-radius:26px;background:var(--card);padding:8px 6px;display:grid;justify-items:center;gap:4px;border:3px solid transparent;transition:border-color .2s}
+.plates.four .plate{width:clamp(130px,42vw,148px)}
+.plate.fair{border-color:var(--mint)}
+.plate .char{width:64px;height:64px}
+.plate .dish{width:100%;min-height:88px;border-radius:50%;background:radial-gradient(circle, #f4efe6 55%, #d9d1c2 56%, #ece5d8 70%);
+  display:flex;flex-wrap:wrap;align-content:center;justify-content:center;padding:12px 10px}
+.berry{width:34px;height:34px;display:grid;place-items:center;animation:pop .3s ease}
+.berry .item{width:30px;height:30px}
+.plate .cnt{font-family:var(--display);font-weight:800;font-size:1.35rem;font-variant-numeric:tabular-nums}
+
+/* ---------- boyama ---------- */
+.canvas-wrap{width:min(100%, 52vh, 420px);aspect-ratio:1;max-width:100%}
+.canvas-wrap .pic{width:100%;height:100%}
+.pic .rg{stroke:var(--line);stroke-width:4;stroke-linejoin:round;cursor:pointer;transition:fill .15s}
+.palette{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:520px}
+.sw{width:42px;height:42px;border-radius:50%;background:var(--c);border:3px solid rgba(255,255,255,.25);box-shadow:inset 0 -4px 0 rgba(0,0,0,.15);transition:transform .12s}
+.sw.on{border-color:var(--glow);transform:scale(1.18);box-shadow:0 0 0 3px rgba(255,213,107,.35)}
+.color-actions{display:flex;gap:14px;align-items:center;justify-content:center;min-height:58px}
+.small-btn{padding:10px 16px;border-radius:999px;background:rgba(42,49,110,.85);font-family:var(--display);font-weight:700;font-size:1rem}
+.done-btn{font-size:1.3rem;padding:10px 30px}
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;width:100%;max-width:640px}
+.book-card{border-radius:20px;background:var(--card);padding:8px;display:grid;gap:4px;justify-items:center}
+.book-card .pic{width:100%;height:auto;aspect-ratio:1;border-radius:14px}
+.book-card .pic .rg{stroke-width:6;cursor:inherit}
+.book-card span{font-family:var(--display);font-weight:700;font-size:.95rem}
+.book-h{font-family:var(--display);font-size:1.3rem;margin:8px 0 0}
+
+/* ---------- ödül ---------- */
+.lantern{width:30px;height:38px;border-radius:45% 45% 40% 40%;background:#3b4178;border:3px solid #5a609b;position:relative}
+.lantern::before{content:"";position:absolute;top:-9px;left:50%;width:12px;height:8px;margin-left:-6px;border-radius:4px 4px 0 0;background:#5a609b}
+.lantern.on{background:radial-gradient(circle at 50% 40%, var(--glow-hot), var(--glow) 55%, #f0a43a);border-color:#f0c060;box-shadow:0 0 24px 8px rgba(255,213,107,.55)}
+.reward-lantern{width:80px;height:100px}
+.reward-lantern::before{top:-16px;width:30px;height:14px;margin-left:-15px}
+.sparkle{position:fixed;z-index:20;pointer-events:none;font-size:28px;animation:rise 1.2s ease-out forwards}
+@keyframes rise{to{transform:translate(var(--dx),-140px) scale(.4);opacity:0}}
+.badge{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle, var(--glow-hot), var(--glow) 60%, #f0a43a);box-shadow:0 0 60px 20px rgba(255,213,107,.5);animation:pop .6s ease}
+.badge svg{width:130px;height:130px}
+
+/* ---------- büyükler ---------- */
+.overlay{position:fixed;inset:0;z-index:30;background:rgba(10,12,34,.82);display:grid;place-items:center;
+  padding:max(16px, env(safe-area-inset-top,0px)) max(16px, env(safe-area-inset-right,0px)) max(16px, env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px))}
+.sheet{background:#f7f3ea;color:#24224a;border-radius:24px;max-width:760px;width:100%;max-height:100%;overflow:auto;padding:22px clamp(18px,4vw,34px);
+  user-select:text;-webkit-user-select:text;font-size:.98rem;line-height:1.55}
+.sheet h2{font-family:var(--display);font-size:1.7rem;margin:0 0 4px;line-height:1.1;color:#2a316e}
+.sheet h3{font-family:var(--display);font-size:1.15rem;margin:18px 0 6px;color:#2a316e}
+.sheet p{margin:0 0 8px;max-width:68ch}
+.sheet ul{margin:0 0 8px;padding-left:20px}
+.tbl{overflow-x:auto;margin:6px 0}
+.sheet table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+.sheet th,.sheet td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid #ddd5c4}
+.sheet th{font-family:var(--display);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:#6b6890}
+.sheet .close{float:right;width:44px;height:44px;border-radius:50%;background:#2a316e;color:#fff;font-size:1.3rem;font-weight:800}
+.sheet .tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#e8e2f6;color:#2a316e;font-weight:700;font-size:.8rem;margin-bottom:4px}
+.gate-sheet{max-width:420px;text-align:center}
+.gate-q{font-family:var(--display);font-size:2rem;font-weight:800;color:#2a316e;margin:8px 0 12px!important}
+.gate-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gate-opts button{padding:14px;border-radius:16px;background:#2a316e;color:#fff;font-family:var(--display);font-weight:800;font-size:1.4rem}
+.pp-btn{padding:8px 14px;border-radius:999px;background:#2a316e;color:#fff;font-weight:700;margin:4px 4px 0 0}
+.pp-btn.danger{background:#c0392b}
+.reset-row{margin-bottom:6px}
+.voice-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.voice-row select{min-width:0;flex:1 1 220px;max-width:100%;padding:9px 12px;border-radius:12px;border:2px solid #c9c2e6;background:#fff;color:#24224a;font:inherit;color-scheme:light}
+.voice-row .pp-btn{margin:0}
+.voice-note{font-size:.9rem;color:#5a5680}
+
+@media (max-width:480px){
+  .top{gap:6px} .brand{font-size:0;flex:1} .pill{padding:6px 9px;font-size:.9rem} .grown{padding:8px 10px;font-size:.8rem}
+  .node{width:66px;height:66px;font-size:1.2rem}
+}
+@media (max-height:640px){ .piti{width:60px;height:60px} .replay{width:48px;height:48px} .scene{gap:10px} .friend .char{width:110px} .canvas-wrap{width:min(100%,46vh)} }
+@media (prefers-reduced-motion:reduce){ *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important} }

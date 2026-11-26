@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Çizim önizleme</title>
+<style>
+  body{background:#1e2457;color:#fff;font-family:sans-serif;margin:16px}
+  .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+  .row b{width:90px;font-size:12px}
+  .char{width:84px;height:84px;background:#2a316e;border-radius:12px}
+  .face{width:64px;height:64px}
+  .pic{width:150px;height:150px}
+  .pic .rg{stroke:#2b2140;stroke-width:4;stroke-linejoin:round}
+  .item,.icon{width:40px;height:40px}
+</style>
+<div id="out"></div>
+<script src="../js/art.js"></script>
+<script>
+const moods = Object.keys(ART.MOODS);
+let h = '<div class="row"><b>yüzler</b>' + moods.map(m => ART.face(m)).join('') + '</div>';
+for (const c of ART.CHARS) h += `<div class="row"><b>${c}</b>` + moods.map(m => ART.character(c, m)).join('') + '</div>';
+h += '<div class="row"><b>nesne</b>' + ['elma','cilek','ceviz','havuc','kurabiye','findik'].map(k => ART.item(k)).join('') + ['emotion','breath','memory','share','color'].map(k => ART.icon(k)).join('') + '</div>';
+const cols = ['#ff5d5d','#ff9f43','#ffd93d','#5fd38d','#4fa3ff','#a777e3','#ff8fc8','#a0673e'];
+h += '<div class="row"><b>resim</b>' + ART.PICS.map((p, i) => ART.picture(i, p.regions.map((_, k) => k === 0 ? '#dfe9ff' : cols[k % cols.length]))).join('') + '</div>';
+document.getElementById('out').innerHTML = h;
+</script>

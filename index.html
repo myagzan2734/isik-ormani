@@ -13,201 +13,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700&display=swap">
-<style>
-/* Temel sıfırlama: tam ekran (ana ekran) kullanımında çentik ve alt çubuktan uzak dur */
-*,*::before,*::after{box-sizing:border-box}
-html{height:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#121638}
-body{margin:0;font-size:14px;overscroll-behavior:none;touch-action:manipulation}
-img{max-width:100%}
-</style>
-<style>
-/* Layout: tek ekranlık gece ormanı — üstte durum çubuğu, ortada sahne, altta anlatıcı Pıtı. Bilerek tek temalı (gece). */
-:root{
-  --night:#121638; --night-2:#1e2457; --moss:#1d3f3a; --card:#2a316e; --card-hi:#3a4290;
-  --glow:#ffd56b; --glow-hot:#fff3c4; --ink:#fff8e7; --ink-soft:#c9cbef;
-  --rose:#ff8fa3; --mint:#7ee0c3; --sky:#8fb8ff;
-  --display:"Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
-  --body:"Nunito", "Segoe UI", system-ui, sans-serif;
-  --lit:0;
-  color-scheme:dark;
-}
-[hidden]{display:none!important}
-html,body{height:100%}
-body{background:var(--night);color:var(--ink);font-family:var(--body);overflow:hidden;
-  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:4px solid var(--glow);outline-offset:3px}
-
-/* ---------- gökyüzü ---------- */
-.sky{position:fixed;inset:0;z-index:0;overflow:hidden;
-  background:radial-gradient(120% 80% at 50% 110%, var(--moss) 0%, var(--night-2) 45%, var(--night) 100%)}
-.sky .dawn{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 100%, rgba(255,213,107,.38), rgba(255,143,163,.12) 50%, transparent 75%);
-  opacity:calc(var(--lit) / 12);transition:opacity 1.5s ease}
-.star{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--ink);opacity:.6;animation:tw 3s ease-in-out infinite}
-@keyframes tw{50%{opacity:.15}}
-.fly{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px 4px rgba(255,213,107,.6);
-  opacity:0;animation:drift 9s ease-in-out infinite}
-@keyframes drift{0%{transform:translate(0,0);opacity:0}20%{opacity:.9}50%{transform:translate(30px,-40px)}80%{opacity:.8}100%{transform:translate(-20px,-90px);opacity:0}}
-.trees{position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none}
-
-/* ---------- uygulama iskeleti ---------- */
-.app{position:relative;z-index:1;height:100%;display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);
-  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));
-  max-width:900px;margin:0 auto}
-.top{display:flex;align-items:center;gap:10px;padding-block:10px}
-.brand{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:.01em;color:var(--glow);white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(42,49,110,.75);
-  font-family:var(--display);font-weight:700;font-size:1rem;white-space:nowrap}
-.iconbtn{width:44px;height:44px;border-radius:50%;background:rgba(42,49,110,.75);display:grid;place-items:center}
-.iconbtn svg{width:22px;height:22px}
-.grown{padding:8px 12px;border-radius:999px;background:transparent;border:2px solid var(--card-hi);font-weight:700;font-size:.85rem;color:var(--ink-soft)}
-
-.stage{position:relative;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
-.stage::-webkit-scrollbar{display:none}
-.scene{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-block:8px 16px;text-align:center}
-.q{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.1;text-wrap:balance;margin:0}
-.sub{color:var(--ink-soft);font-size:1rem;margin:0;max-width:34ch;text-wrap:balance}
-.back{position:absolute;top:4px;left:0;z-index:3;padding:8px 14px;border-radius:999px;background:rgba(42,49,110,.75);
-  font-family:var(--display);font-weight:700;font-size:.95rem;display:flex;gap:6px;align-items:center}
-
-/* ---------- anlatıcı ---------- */
-.narrator{display:flex;align-items:flex-end;gap:10px;padding-block:6px 14px}
-.piti{width:88px;height:88px;flex:none;filter:drop-shadow(0 0 14px rgba(255,213,107,.55));animation:hover 3s ease-in-out infinite}
-.piti.talk .mouth{animation:talk .25s ease-in-out infinite alternate}
-.piti .wing,.hero-piti .wing{transform-origin:40px 30px;animation:flap .18s ease-in-out infinite alternate}
-.piti .tail{animation:pulse 2s ease-in-out infinite}
-@keyframes hover{50%{transform:translateY(-6px)}}
-@keyframes flap{to{transform:scaleY(.55)}}
-.piti .mouth{transform-box:fill-box;transform-origin:center}
-@keyframes talk{to{transform:scaleY(2)}}
-@keyframes pulse{50%{fill:var(--glow-hot)}}
-.bubble{position:relative;flex:1;min-width:0;background:var(--ink);color:#1d1a3a;border-radius:24px 24px 24px 6px;
-  padding:12px 16px;font-family:var(--display);font-weight:600;font-size:clamp(1rem,3.4vw,1.2rem);line-height:1.3;min-height:56px;
-  display:flex;align-items:center}
-.replay{flex:none;width:60px;height:60px;border-radius:50%;background:var(--glow);color:#1d1a3a;display:grid;place-items:center;
-  box-shadow:0 0 0 6px rgba(255,213,107,.18)}
-.replay svg{width:28px;height:28px}
-
-/* ---------- büyük butonlar ---------- */
-.big{font-family:var(--display);font-weight:800;font-size:1.6rem;padding:14px 40px;border-radius:999px;background:var(--glow);color:#1d1a3a;
-  box-shadow:0 6px 0 #c7962a, 0 0 40px rgba(255,213,107,.45);transition:transform .1s}
-.big:active{transform:translateY(4px);box-shadow:0 2px 0 #c7962a}
-.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.choice{width:clamp(96px,27vw,150px);padding:12px 8px 10px;border-radius:28px;background:var(--card);border:3px solid transparent;
-  display:grid;justify-items:center;gap:2px;transition:transform .15s, opacity .2s, border-color .2s}
-.choice:active{transform:scale(.95)}
-.choice .ic{font-size:clamp(44px,12vw,64px);line-height:1.1}
-.choice .lb{font-family:var(--display);font-weight:700;font-size:clamp(.95rem,3.2vw,1.15rem);line-height:1.15}
-.choice.yes{border-color:var(--mint);background:var(--card-hi);transform:scale(1.06)}
-.choice.nope{opacity:.4;animation:wiggle .4s}
-.choice[disabled]{cursor:default}
-@keyframes wiggle{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
-
-/* ---------- başlangıç ---------- */
-.hero-piti{width:min(46vw,220px);height:auto;filter:drop-shadow(0 0 40px rgba(255,213,107,.7));animation:hover 3s ease-in-out infinite}
-.title{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,9vw,4rem);line-height:.95;margin:0;color:var(--glow);
-  text-shadow:0 0 30px rgba(255,213,107,.45);text-wrap:balance}
-
-/* ---------- harita ---------- */
-.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;max-width:520px}
-.spot{position:relative;border-radius:30px;background:rgba(42,49,110,.7);padding:14px 8px 12px;display:grid;justify-items:center;gap:4px;
-  border:3px solid transparent;transition:transform .15s}
-.spot:not([disabled]):active{transform:scale(.96)}
-.spot:not(.done){border-color:rgba(255,213,107,.35);animation:call 2.4s ease-in-out infinite}
-@keyframes call{50%{border-color:rgba(255,213,107,.85)}}
-.spot .who{font-size:clamp(44px,12vw,60px);line-height:1}
-.spot .nm{font-family:var(--display);font-weight:700;font-size:1.05rem}
-.lantern{width:30px;height:38px;border-radius:45% 45% 40% 40%;background:#3b4178;border:3px solid #5a609b;position:relative}
-.lantern::before{content:"";position:absolute;top:-9px;left:50%;width:12px;height:8px;margin-left:-6px;border-radius:4px 4px 0 0;background:#5a609b}
-.spot.done .lantern, .lantern.on{background:radial-gradient(circle at 50% 40%, var(--glow-hot), var(--glow) 55%, #f0a43a);border-color:#f0c060;
-  box-shadow:0 0 24px 8px rgba(255,213,107,.55)}
-.spot.done{background:rgba(58,66,144,.55)}
-.spot.done .who{opacity:.9}
-
-/* ---------- arkadaş sahnesi ---------- */
-.friend-wrap{position:relative;display:grid;place-items:center}
-.friend{font-size:clamp(90px,26vw,150px);line-height:1;transition:transform .3s}
-.friend.cheer{animation:cheer .6s ease 2}
-@keyframes cheer{40%{transform:translateY(-18px) rotate(-6deg)}70%{transform:translateY(0) rotate(4deg)}}
-.cue{position:absolute;top:-6px;right:-26px;font-size:46px;animation:pop .4s ease}
-.heart{position:absolute;top:-10px;left:-24px;font-size:46px;animation:pop .4s ease}
-@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.25)}}
-
-/* ---------- nefes ---------- */
-.breath-area{display:grid;place-items:center;gap:12px}
-.balloon{width:150px;height:150px;border-radius:50%;touch-action:none;display:grid;place-items:center;position:relative;
-  background:radial-gradient(circle at 35% 30%, #ffd0da, var(--rose) 55%, #d9607a);box-shadow:0 0 40px rgba(255,143,163,.45);will-change:transform}
-.balloon::after{content:"";position:absolute;bottom:-14px;left:50%;margin-left:-8px;border:8px solid transparent;border-top:12px solid #d9607a}
-.balloon .n{font-family:var(--display);font-weight:800;font-size:3rem;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.15)}
-.breath-row{display:flex;align-items:center;gap:20px}
-.dots{display:flex;gap:10px;justify-content:center}
-.dot{width:22px;height:22px;border-radius:50%;background:#3b4178;border:3px solid #5a609b;transition:all .3s}
-.dot.on{background:var(--glow);border-color:var(--glow-hot);box-shadow:0 0 14px rgba(255,213,107,.7)}
-.hint-label{font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--glow);min-height:1.6em}
-
-/* ---------- ışık şarkısı ---------- */
-.mushrooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:520px;align-items:end}
-.mush{display:grid;justify-items:center;padding:6px 0;border-radius:20px}
-.mush .cap{width:clamp(62px,18vw,100px);aspect-ratio:2/1.15;border-radius:100px 100px 18px 18px;background:var(--c);opacity:.45;position:relative;
-  transition:opacity .15s, box-shadow .15s, transform .15s}
-.mush .cap::before,.mush .cap::after{content:"";position:absolute;width:16%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.75);top:30%;left:22%}
-.mush .cap::after{left:60%;top:18%;width:12%}
-.mush .stem{width:clamp(22px,6vw,34px);height:clamp(28px,8vw,44px);background:#efe6d2;border-radius:0 0 12px 12px;opacity:.6}
-.mush.on .cap{opacity:1;box-shadow:0 0 40px 14px var(--c);transform:scale(1.1)}
-.mush.hint .cap{animation:hintp 1s ease-in-out infinite}
-@keyframes hintp{50%{opacity:.9;transform:scale(1.05)}}
-.progress{display:flex;gap:8px;justify-content:center;min-height:20px}
-.progress i{width:16px;height:16px;border-radius:50%;background:#3b4178}
-.progress i.on{background:var(--mint)}
-
-/* ---------- paylaşım ---------- */
-.basket{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:56px;max-width:360px;padding:10px 16px;border-radius:26px;
-  background:rgba(120,80,40,.45);border:3px dashed rgba(255,213,107,.4)}
-.basket span{font-size:40px;line-height:1}
-.basket .empty{font-family:var(--display);color:var(--ink-soft);font-size:1rem;align-self:center}
-.plates{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.plate{width:clamp(100px,28vw,150px);border-radius:28px;background:var(--card);padding:10px 6px;display:grid;justify-items:center;gap:6px;
-  border:3px solid transparent;transition:border-color .2s}
-.plate.fair{border-color:var(--mint)}
-.plate .head{display:flex;align-items:center;gap:4px;font-size:46px;line-height:1}
-.plate .mood{font-size:28px}
-.plate .dish{width:100%;min-height:96px;border-radius:50%;background:radial-gradient(circle, #f4efe6 55%, #d9d1c2 56%, #ece5d8 70%);
-  display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:0;padding:10px}
-.berry{font-size:30px;line-height:1;width:40px;height:40px;display:grid;place-items:center;animation:pop .3s ease}
-.plate .cnt{font-family:var(--display);font-weight:800;font-size:1.4rem;font-variant-numeric:tabular-nums}
-
-/* ---------- ödül ---------- */
-.reward-lantern{width:90px;height:112px}
-.reward-lantern.lantern::before{top:-16px;width:30px;height:14px;margin-left:-15px}
-.sparkle{position:fixed;z-index:20;pointer-events:none;font-size:28px;animation:rise 1.2s ease-out forwards}
-@keyframes rise{to{transform:translate(var(--dx),-140px) scale(.4);opacity:0}}
-.badge{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;font-size:90px;
-  background:radial-gradient(circle, var(--glow-hot), var(--glow) 60%, #f0a43a);box-shadow:0 0 60px 20px rgba(255,213,107,.5);animation:pop .6s ease}
-
-/* ---------- büyükler paneli ---------- */
-.overlay{position:fixed;inset:0;z-index:30;background:rgba(10,12,34,.82);display:grid;place-items:center;
-  padding:max(16px, env(safe-area-inset-top,0px)) max(16px, env(safe-area-inset-right,0px)) max(16px, env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px))}
-.sheet{background:#f7f3ea;color:#24224a;border-radius:24px;max-width:760px;width:100%;max-height:100%;overflow:auto;padding:24px clamp(18px,4vw,34px);
-  user-select:text;-webkit-user-select:text;font-size:.98rem;line-height:1.55}
-.sheet h2{font-family:var(--display);font-size:1.7rem;margin:0 0 4px;line-height:1.1;color:#2a316e}
-.sheet h3{font-family:var(--display);font-size:1.15rem;margin:18px 0 6px;color:#2a316e}
-.sheet p{margin:0 0 8px;max-width:68ch}
-.sheet ul{margin:0 0 8px;padding-left:20px}
-.tbl{overflow-x:auto;margin:6px 0}
-.sheet table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
-.sheet th,.sheet td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid #ddd5c4}
-.sheet th{font-family:var(--display);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:#6b6890}
-.sheet .close{float:right;width:44px;height:44px;border-radius:50%;background:#2a316e;color:#fff;font-size:1.3rem;font-weight:800}
-.sheet .tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#e8e2f6;color:#2a316e;font-weight:700;font-size:.8rem}
-
-@media (max-width:480px){ .top{gap:6px} .brand{font-size:0;flex:1} .brand::before{content:"🏮";font-size:1.4rem} .pill{padding:6px 9px;font-size:.9rem} .grown{padding:8px 10px;font-size:.8rem} }
-@media (max-height:620px){ .piti{width:64px;height:64px} .replay{width:50px;height:50px} .friend{font-size:80px} .scene{gap:10px} }
-@media (prefers-reduced-motion:reduce){ *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important} }
-</style>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="sky" aria-hidden="true">
@@ -220,51 +27,44 @@ button:focus-visible{outline:4px solid var(--glow);outline-offset:3px}
 
 <div class="app">
   <header class="top">
-    <div class="brand">Pıtı'nın Işık Ormanı</div>
-    <span class="pill" id="nightPill" aria-label="Gece">🌙 1. Gece</span>
-    <span class="pill" id="starPill" aria-label="Yıldızlar">⭐ 0</span>
+    <button class="back" id="backBtn" hidden aria-label="Geri">‹</button>
+    <div class="brand" id="brand">Pıtı'nın Işık Ormanı</div>
+    <span class="pill" id="lanternPill" aria-label="Yanan fenerler"><i class="mini-lantern"></i><span id="lanternCount">0/50</span></span>
     <button class="iconbtn" id="soundBtn" aria-label="Sesi kapat">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
     </button>
-    <button class="grown" id="parentBtn">Büyükler için</button>
+    <button class="grown" id="parentBtn">Büyükler</button>
   </header>
 
   <main class="stage" id="stage">
-    <button class="back" id="backBtn" hidden>‹ Orman</button>
-
-    <!-- başlangıç -->
-    <section class="scene" id="s-start">
-      <svg class="hero-piti" viewBox="0 0 80 80" aria-hidden="true"><use href="#pitiShape"/></svg>
+    <!-- ana sayfa -->
+    <section class="scene" id="s-home">
+      <div id="heroPiti" class="hero-piti"></div>
       <h1 class="title">Pıtı'nın<br>Işık Ormanı</h1>
-      <p class="sub">Küçük ateşböceği Pıtı ile karanlık ormandaki arkadaşlara yardım et, fenerleri birlikte yak.</p>
-      <button class="big" id="startBtn">Başla</button>
+      <p class="sub">Küçük ateşböceği Pıtı ile ormandaki arkadaşlara yardım et, elli feneri birlikte yak.</p>
+      <div class="home-btns">
+        <button class="big" id="playBtn">Oyna</button>
+        <button class="big alt" id="bookBtn"><span class="btn-ic" id="bookIc"></span>Boyama Defteri</button>
+      </div>
     </section>
 
-    <!-- duygu yoklaması -->
     <section class="scene" id="s-checkin" hidden>
       <h2 class="q">Bugün nasıl hissediyorsun?</h2>
       <div class="choices" id="checkinChoices"></div>
     </section>
 
-    <!-- harita -->
-    <section class="scene" id="s-map" hidden>
-      <h2 class="q" id="mapTitle">Hangi arkadaşa gidelim?</h2>
+    <section class="scene scene-top" id="s-map" hidden>
       <div class="map" id="map"></div>
     </section>
 
-    <!-- duygu ağacı -->
     <section class="scene" id="s-emotion" hidden>
-      <div class="friend-wrap"><div class="friend" id="emoFriend">🐰</div></div>
+      <div class="friend-wrap" id="emoFriendWrap"><div class="friend" id="emoFriend"></div></div>
       <h2 class="q" id="emoQ"></h2>
       <div class="choices" id="emoChoices"></div>
     </section>
 
-    <!-- nefes balonu -->
     <section class="scene" id="s-breath" hidden>
-      <div class="breath-row">
-        <div class="friend" id="bear" style="font-size:clamp(70px,18vw,110px)">🐻</div>
-        <div class="friend" id="bearMood" style="font-size:clamp(48px,12vw,70px)">😠</div>
-      </div>
+      <div class="friend sm" id="breathFriend"></div>
       <div class="breath-area">
         <div class="hint-label" id="breathLabel">Balona bas ve basılı tut</div>
         <div class="balloon" id="balloon" role="button" tabindex="0" aria-label="Nefes balonu, basılı tut"><span class="n" id="breathN"></span></div>
@@ -272,46 +72,57 @@ button:focus-visible{outline:4px solid var(--glow);outline-offset:3px}
       <div class="dots" id="breathDots"></div>
     </section>
 
-    <!-- ışık şarkısı -->
     <section class="scene" id="s-memory" hidden>
-      <div class="friend" style="font-size:clamp(70px,18vw,110px)">🦉</div>
+      <div class="friend sm" id="memFriend"></div>
       <h2 class="q" id="memQ">İyi dinle, iyi bak</h2>
       <div class="mushrooms" id="mushrooms"></div>
       <div class="progress" id="memProg"></div>
     </section>
 
-    <!-- paylaşım sofrası -->
     <section class="scene" id="s-share" hidden>
-      <h2 class="q">Çilekleri herkese eşit paylaştır</h2>
+      <h2 class="q">Herkese eşit paylaştır</h2>
       <div class="basket" id="basket"></div>
       <div class="plates" id="plates"></div>
     </section>
 
-    <!-- fener yandı -->
+    <section class="scene" id="s-color" hidden>
+      <div class="canvas-wrap" id="canvas"></div>
+      <div class="palette" id="palette"></div>
+      <div class="color-actions">
+        <button class="small-btn" id="undoBtn">↶ Geri al</button>
+        <button class="big done-btn" id="colorDoneBtn" hidden>Bitti</button>
+      </div>
+    </section>
+
+    <section class="scene scene-top" id="s-book" hidden>
+      <h2 class="q">Boyama Defteri</h2>
+      <div class="book-grid" id="bookPics"></div>
+      <h3 class="book-h" id="galleryH" hidden>Resimlerim</h3>
+      <div class="book-grid" id="bookGallery"></div>
+    </section>
+
     <section class="scene" id="s-reward" hidden>
-      <div class="friend-wrap"><div class="friend cheer" id="rewardFriend">🐰</div></div>
+      <div class="friend-wrap"><div class="friend cheer" id="rewardFriend"></div></div>
       <div class="lantern reward-lantern on"></div>
-      <h2 class="q">Fener yandı!</h2>
+      <h2 class="q" id="rewardQ">Fener yandı!</h2>
     </section>
 
-    <!-- gece sonu -->
-    <section class="scene" id="s-night" hidden>
-      <h2 class="q">Bu gece en çok neyi sevdin?</h2>
-      <div class="choices" id="nightChoices"></div>
-      <button class="big" id="nextNightBtn" hidden>Sonraki gece</button>
+    <section class="scene" id="s-chapter" hidden>
+      <h2 class="q">Bu bölümde en çok neyi sevdin?</h2>
+      <div class="choices" id="chapterChoices"></div>
+      <button class="big" id="chapterNextBtn" hidden>Devam</button>
     </section>
 
-    <!-- final -->
     <section class="scene" id="s-final" hidden>
-      <div class="badge">🏮</div>
+      <div class="badge" id="finalBadge"></div>
       <h2 class="title" style="font-size:clamp(2rem,7vw,3rem)">Işık Kahramanı</h2>
-      <p class="sub" id="finalSub">Bütün orman senin yardımlarınla ışıl ışıl oldu.</p>
-      <button class="big" id="againBtn">Baştan oyna</button>
+      <p class="sub">Elli fenerin hepsi yandı. Bütün orman senin yardımlarınla ışıl ışıl oldu.</p>
+      <button class="big" id="finalMapBtn">Ormana dön</button>
     </section>
   </main>
 
   <footer class="narrator">
-    <svg class="piti" id="piti" viewBox="0 0 80 80" aria-hidden="true"><use href="#pitiShape"/></svg>
+    <div class="piti" id="piti"></div>
     <div class="bubble" id="bubble" aria-live="polite">Merhaba! Ben Pıtı.</div>
     <button class="replay" id="replayBtn" aria-label="Tekrar dinle">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
@@ -319,605 +130,84 @@ button:focus-visible{outline:4px solid var(--glow);outline-offset:3px}
   </footer>
 </div>
 
+<!-- ebeveyn kapısı -->
+<div class="overlay" id="gate" hidden>
+  <div class="sheet gate-sheet" role="dialog" aria-modal="true" aria-labelledby="gate-h">
+    <button class="close" id="gateClose" aria-label="Kapat">×</button>
+    <h2 id="gate-h">Büyükler için</h2>
+    <p>Devam etmek için soruyu yanıtlayın.</p>
+    <p class="gate-q" id="gateQ"></p>
+    <div class="gate-opts" id="gateOpts"></div>
+  </div>
+</div>
+
 <!-- büyükler paneli -->
 <div class="overlay" id="parentPanel" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pp-h">
     <button class="close" id="closeParent" aria-label="Kapat">×</button>
     <h2 id="pp-h">Büyükler için</h2>
-    <p><span class="tag">3–6 yaş</span> <span class="tag">Sosyal-duygusal + bilişsel</span> <span class="tag">Oturum ~10–15 dk</span></p>
+    <p><span class="tag">3–6 yaş</span> <span class="tag">50 seviye, 10 bölüm</span> <span class="tag">Reklamsız, veri toplamaz</span></p>
+
+    <h3>İlerleme</h3>
+    <p id="ppProgress"></p>
+    <div class="reset-row">
+      <button class="pp-btn" id="resetBtn">İlerlemeyi sıfırla</button>
+      <span id="resetConfirm" hidden>Bütün fenerler söner ve kayıtlı resimler silinir. Emin misiniz?
+        <button class="pp-btn danger" id="resetYes">Evet, sıfırla</button>
+        <button class="pp-btn" id="resetNo">Vazgeç</button></span>
+    </div>
+
+    <h3>Pıtı'nın sesi</h3>
+    <p>Pıtı'yı cihazınızın kendi Türkçe konuşma sesi okur; uygulamada ses kaydı yoktur. Kadın sesi varsa otomatik seçilir. Başka bir ses seçmek için:</p>
+    <div class="voice-row">
+      <select id="voiceSel" aria-label="Türkçe ses"></select>
+      <button class="pp-btn" id="voiceTest">Dinle</button>
+    </div>
+    <p class="voice-note" id="voiceNote"></p>
 
     <h3>Oyunun fikri</h3>
-    <p>Karanlık ormanda yaşayan hayvan arkadaşların her biri küçük bir sorun yaşıyor. Çocuk, ateşböceği Pıtı ile her arkadaşa yardım ettiğinde o arkadaşın feneri yanıyor ve orman giderek aydınlanıyor. Oyunun motoru “başarı” değil <strong>yardım etmek</strong>: çocuk puan için değil, bir arkadaşı daha iyi hissettirmek için oynuyor.</p>
+    <p>Karanlık ormanda yaşayan hayvan arkadaşların her biri küçük bir sorun yaşıyor. Çocuk, ateşböceği Pıtı ile her arkadaşa yardım ettiğinde bir fener yanıyor. Orman yolunda 10 bölüm ve 50 fener var. Oyunu ilerleten şey puan değil, <strong>yardım etmek</strong>.</p>
 
-    <h3>Dört istasyon ve gelişim alanları</h3>
+    <h3>Beş etkinlik ve gelişim alanları</h3>
     <div class="tbl"><table>
-      <thead><tr><th>İstasyon</th><th>Gelişim alanı</th><th>Ne çalışılıyor</th><th>Evde devam etmek için</th></tr></thead>
+      <thead><tr><th>Etkinlik</th><th>Gelişim alanı</th><th>Ne çalışılıyor</th><th>Evde devam etmek için</th></tr></thead>
       <tbody>
-        <tr><td>🐰 Duygu Ağacı</td><td>Sosyal-duygusal</td><td>Durumdan duyguyu çıkarma, duyguyu adlandırma, empati ve uygun yardım davranışını seçme</td><td>“En son ne zaman üzüldün? Sana ne iyi geldi?” diye sorun.</td></tr>
-        <tr><td>🐻 Nefes Balonu</td><td>Öz düzenleme</td><td>Yavaş ve derin nefesle sakinleşme; basılı tutup bekleyerek dürtü kontrolü</td><td>Zor anlarda “Hadi Boncuk'un balonunu şişirelim” deyip 3 nefes alın.</td></tr>
-        <tr><td>🦉 Işık Şarkısı</td><td>Bilişsel, yürütücü işlevler</td><td>Çalışma belleği, dikkat, sıralama; ses ile rengi birlikte hatırlama</td><td>“Önce ayakkabını getir, sonra kapıyı aç” gibi 2–3 adımlı yönergeler verin.</td></tr>
-        <tr><td>🐿️ Paylaşım Sofrası</td><td>Erken matematik + sosyal</td><td>Bire bir eşleme, sayma, eşit paylaşım (bölmenin temeli) ve adalet duygusu</td><td>Meyve ya da kurabiyeyi aile üyelerine eşit paylaştırmasını isteyin.</td></tr>
+        <tr><td>Duygu Ağacı</td><td>Sosyal-duygusal</td><td>Yüz ifadesinden ve olaydan duyguyu çıkarma, dokuz duyguyu adlandırma, empati ve uygun yardım davranışını seçme</td><td>“En son ne zaman üzüldün? Sana ne iyi geldi?” diye sorun.</td></tr>
+        <tr><td>Nefes Balonu</td><td>Öz düzenleme</td><td>Yavaş ve derin nefesle sakinleşme; basılı tutup bekleyerek dürtü kontrolü</td><td>Zor anlarda “Hadi balonu şişirelim” deyip birlikte 3 nefes alın.</td></tr>
+        <tr><td>Işık Şarkısı</td><td>Bilişsel, yürütücü işlevler</td><td>Çalışma belleği, dikkat, sıralama; ses ile rengi birlikte hatırlama</td><td>“Önce ayakkabını getir, sonra kapıyı aç” gibi 2–3 adımlı yönergeler verin.</td></tr>
+        <tr><td>Paylaşım Sofrası</td><td>Erken matematik + sosyal</td><td>Bire bir eşleme, 12'ye kadar sayma, eşit paylaşım (bölmenin temeli) ve adalet duygusu</td><td>Meyve ya da kurabiyeyi aile üyelerine eşit paylaştırmasını isteyin.</td></tr>
+        <tr><td>Boyama</td><td>İnce motor + yaratıcılık</td><td>Hedefe dokunma, renk adları, kendi seçimlerini yapma; doğru ya da yanlış renk yok</td><td>Resmi birlikte inceleyip “Neden bu rengi seçtin?” diye sorun.</td></tr>
       </tbody>
     </table></div>
 
+    <h3>Zorluk nasıl artıyor?</h3>
+    <ul>
+      <li><strong>Duygular:</strong> İlk bölümlerde karakterin yüzü duyguyu gösterir ve 2 seçenek vardır. İlerledikçe seçenekler 4'e çıkar, yüz ipucu kaybolur, çocuk duyguyu hikâyeden çıkarır. Şaşırmış, heyecanlı, utanmış, gururlu ve kıskanç gibi duygular eklenir.</li>
+      <li><strong>Nefes:</strong> 3 nefesten 5 nefese, 3 saniyeden 4 saniyeye çıkar.</li>
+      <li><strong>Bellek:</strong> 3 mantardan 5 mantara, 2 notalık şarkıdan 6 notalığa çıkar.</li>
+      <li><strong>Paylaşım:</strong> 2 elmayı 2 arkadaşa paylaşmaktan 12 cevizi 4 arkadaşa paylaşmaya çıkar.</li>
+    </ul>
+
     <h3>Pedagojik ilkeler</h3>
     <ul>
-      <li><strong>Kaybetmek yok.</strong> Süre baskısı, can, puan kıyası yok. Yanlış seçim cezalandırılmaz; Pıtı bir ipucu verir ve çocuk tekrar dener (iskele kurma).</li>
-      <li><strong>Okuma gerektirmez.</strong> Bütün yönergeler seslendirilir; seçimler resimlidir. Sarı hoparlör düğmesi son cümleyi tekrar okutur.</li>
-      <li><strong>Açılış ve kapanış ritüeli.</strong> Oyun “Bugün nasıl hissediyorsun?” ile başlar, her gece “En çok neyi sevdin?” ile biter. İkisinin de yanlış cevabı yoktur; amaç öz farkındalık ve kendi deneyimi üzerine düşünmektir.</li>
+      <li><strong>Kaybetmek yok.</strong> Süre baskısı, can ya da puan kıyası yok. Yanlış seçimde Pıtı ipucu verir, çocuk tekrar dener.</li>
+      <li><strong>Okuma gerektirmez.</strong> Bütün yönergeler cihazın Türkçe sesiyle okunur. Sarı hoparlör düğmesi son cümleyi tekrar okutur.</li>
+      <li><strong>Açılış ve kapanış ritüeli.</strong> Oyun “Bugün nasıl hissediyorsun?” ile başlar; her bölüm “En çok neyi sevdin?” sorusuyla biter. İkisinin de yanlış cevabı yoktur.</li>
       <li><strong>Her duygu kabul edilir.</strong> Çocuk üzgün ya da kızgın olduğunu söylerse Pıtı bunu düzeltmeye çalışmaz, “olur” der.</li>
-      <li><strong>Kademeli zorluk.</strong> Üç gece var. Her gece hikâyeler, ışık şarkıları ve paylaşılacak çilek sayısı biraz artar.</li>
-      <li><strong>Seçim çocukta.</strong> Haritada hangi arkadaşa önce gidileceğini çocuk seçer; bu, özerklik ve sahiplenme duygusunu destekler.</li>
     </ul>
 
     <h3>Yaşa göre öneri</h3>
-    <p><strong>3–4 yaş:</strong> Yanında oturun, ilk geceyle yetinin. Çocuğun seçimini sesli yorumlayın: “Pamuk'a sarıldın, çok nazikçe.”<br>
-    <strong>5–6 yaş:</strong> Üç geceyi tamamlayabilir. Paylaşımda “Neden herkes aynı sayıda aldı?” diye sorarak düşüncesini anlatmasını isteyin.</p>
+    <p><strong>3–4 yaş:</strong> Yanında oturun; günde bir bölüm (5 fener) yeterli. Seçimlerini sesli yorumlayın: “Pamuk'a sarıldın, çok nazikçe.”<br>
+    <strong>5–6 yaş:</strong> Kendi başına oynayabilir. Paylaşımda “Neden herkes aynı sayıda aldı?” diye sorarak düşüncesini anlatmasını isteyin.</p>
 
-    <h3>Teknik not</h3>
-    <p>Seslendirme cihazın Türkçe konuşma sesiyle yapılır. Ses gelmiyorsa cihazın ayarlarından Türkçe konuşma sesini yükleyin; o sırada yazıları siz okuyabilirsiniz. Bir gece bitince kısa bir mola vermenizi öneririz.</p>
+    <h3>Gizlilik</h3>
+    <p>Oyun reklam içermez, internete bağlanmaz, hiçbir veri toplamaz ve dışarıya bağlantı vermez. İlerleme ve resimler yalnızca bu cihazda saklanır.</p>
   </div>
 </div>
 
-<!-- Pıtı çizimi -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <g id="pitiShape">
-      <g class="wing"><ellipse cx="27" cy="27" rx="15" ry="9" fill="#dbe8ff" fill-opacity=".75"/><ellipse cx="53" cy="27" rx="15" ry="9" fill="#dbe8ff" fill-opacity=".75"/></g>
-      <circle class="tail" cx="40" cy="58" r="17" fill="#ffd56b"/>
-      <circle cx="40" cy="58" r="10" fill="#fff3c4" fill-opacity=".8"/>
-      <circle cx="40" cy="36" r="14.5" fill="#4b3f78"/>
-      <path d="M33 23 Q28 12 24 11 M47 23 Q52 12 56 11" stroke="#4b3f78" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <circle cx="24" cy="11" r="3" fill="#ffd56b"/><circle cx="56" cy="11" r="3" fill="#ffd56b"/>
-      <circle cx="34.5" cy="34" r="4" fill="#fff"/><circle cx="45.5" cy="34" r="4" fill="#fff"/>
-      <circle cx="35.2" cy="34.8" r="2" fill="#17132e"/><circle cx="46.2" cy="34.8" r="2" fill="#17132e"/>
-      <circle cx="30" cy="40" r="2.4" fill="#ff8fa3" fill-opacity=".8"/><circle cx="50" cy="40" r="2.4" fill="#ff8fa3" fill-opacity=".8"/>
-      <ellipse class="mouth" cx="40" cy="42.5" rx="3.4" ry="1.6" fill="#ff8fa3"/>
-    </g>
-  </defs>
-</svg>
-
-<script>
-(() => {
-const $ = s => document.querySelector(s);
-const NIGHTS = 3;
-const S = { night: 1, done: new Set(), stars: 0, lit: 0, usedScen: [] };
-let runId = 0;              // her sahne değişiminde artar; eski zamanlayıcılar kendini iptal eder
-let soundOn = true;
-
-/* Pıtı çizimini <use> yerine gerçek kopya olarak yerleştir (animasyonlar çalışsın diye) */
-document.querySelectorAll('svg use[href="#pitiShape"]').forEach(u => {
-  const g = document.getElementById('pitiShape').cloneNode(true); g.removeAttribute('id'); u.replaceWith(g);
-});
-
-/* ---------------- gökyüzü ---------------- */
-(function sky(){
-  const sky = document.querySelector('.sky');
-  for (let i = 0; i < 45; i++) {
-    const d = document.createElement('i'); d.className = 'star';
-    d.style.left = Math.random()*100 + '%'; d.style.top = Math.random()*62 + '%';
-    d.style.animationDelay = (Math.random()*3) + 's';
-    const z = Math.random() < .2 ? 4 : 2; d.style.width = d.style.height = z + 'px';
-    sky.appendChild(d);
-  }
-  for (let i = 0; i < 14; i++) {
-    const f = document.createElement('i'); f.className = 'fly';
-    f.style.left = Math.random()*100 + '%'; f.style.top = 45 + Math.random()*50 + '%';
-    f.style.animationDelay = (Math.random()*9) + 's'; f.style.animationDuration = (7 + Math.random()*6) + 's';
-    sky.appendChild(f);
-  }
-})();
-function setLit(){ document.documentElement.style.setProperty('--lit', Math.min(12, S.lit)); }
-
-/* ---------------- ses efektleri ---------------- */
-let ac = null;
-function audio(){
-  if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { ac = null; } }
-  if (ac && ac.state === 'suspended') ac.resume();
-  return ac;
-}
-function tone(f, d=.35, type='sine', vol=.16, when=0){
-  if (!soundOn) return; const a = audio(); if (!a) return;
-  const t = a.currentTime + when, o = a.createOscillator(), g = a.createGain();
-  o.type = type; o.frequency.value = f;
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t+.02); g.gain.exponentialRampToValueAtTime(.001, t+d);
-  o.connect(g).connect(a.destination); o.start(t); o.stop(t+d+.05);
-}
-const sfx = {
-  yay(){ [523,659,784,1047].forEach((f,i)=>tone(f,.32,'triangle',.14,i*.09)); },
-  soft(){ tone(392,.22,'sine',.1); tone(330,.3,'sine',.09,.14); },
-  pop(){ tone(880,.12,'triangle',.11); },
-  twinkle(){ [1319,1568,2093,2637].forEach((f,i)=>tone(f,.3,'sine',.06,i*.08)); },
-};
-
-/* ---------------- konuşma ---------------- */
-const bubble = $('#bubble'), piti = $('#piti');
-let trVoice = null, lastLine = '', speakTok = 0;
-function pickVoice(){
-  if (!('speechSynthesis' in window)) return;
-  const vs = speechSynthesis.getVoices();
-  trVoice = vs.find(v => /^tr/i.test(v.lang) && /female|kadın|yelda|filiz|seda/i.test(v.name)) || vs.find(v => /^tr/i.test(v.lang)) || null;
-}
-if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-
-function speakRaw(text, onEnd){
-  if (!soundOn || !trVoice) return false;
-  try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'tr-TR'; u.voice = trVoice; u.rate = .9; u.pitch = 1.2;
-    if (onEnd) { u.onend = onEnd; u.onerror = onEnd; }
-    speechSynthesis.speak(u);
-    return true;
-  } catch(e) { return false; }
-}
-function say(text, cb){
-  lastLine = text; bubble.textContent = text;
-  const tok = ++speakTok; let fired = false;
-  const fin = () => { if (fired || tok !== speakTok) return; fired = true; piti.classList.remove('talk'); cb && cb(); };
-  piti.classList.add('talk');
-  const spoke = speakRaw(text, fin);
-  // yedek zamanlayıcı: konuşma yoksa ya da takılırsa akış devam etsin
-  setTimeout(fin, spoke ? 2200 + text.length*85 : 1200 + text.length*45);
-}
-$('#replayBtn').addEventListener('click', () => { sfx.pop(); speakRaw(lastLine); });
-
-/* ---------------- yardımcılar ---------------- */
-const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
-const SAYI = ['sıfır','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz','on'];
-function sparkle(x, y, n=8){
-  for (let i=0;i<n;i++){
-    const s = document.createElement('div'); s.className='sparkle';
-    s.textContent = ['✨','⭐','💛'][i%3];
-    s.style.left = (x-14) + 'px'; s.style.top = (y-14) + 'px';
-    s.style.setProperty('--dx', (Math.random()*160-80) + 'px');
-    s.style.animationDelay = (i*40) + 'ms';
-    document.body.appendChild(s); setTimeout(()=>s.remove(), 1600);
-  }
-}
-function sparkleAt(el, n){ const r = el.getBoundingClientRect(); sparkle(r.left + r.width/2, r.top + r.height/2, n); }
-
-function choiceButtons(container, items){
-  container.innerHTML = '';
-  const btns = items.map(it => {
-    const b = document.createElement('button'); b.className = 'choice';
-    b.innerHTML = `<span class="ic">${it.icon}</span><span class="lb">${it.label}</span>`;
-    b.addEventListener('click', () => { if (b.disabled) return; it.onPick(b, btns); });
-    container.appendChild(b); return b;
-  });
-  return btns;
-}
-const lockAll = btns => btns.forEach(b => b.disabled = true);
-
-const scenes = [...document.querySelectorAll('.scene')];
-function show(id){
-  runId++;
-  scenes.forEach(s => s.hidden = s.id !== id);
-  $('#backBtn').hidden = !['s-emotion','s-breath','s-memory','s-share'].includes(id);
-  $('#stage').scrollTop = 0;
-}
-function updatePills(){
-  $('#nightPill').textContent = `🌙 ${S.night}. Gece`;
-  $('#starPill').textContent = `⭐ ${S.stars}`;
-}
-
-/* ---------------- veri ---------------- */
-const EMO = {
-  mutlu:    { f:'😄', t:'Mutlu' },
-  uzgun:    { f:'😢', t:'Üzgün' },
-  kizgin:   { f:'😠', t:'Kızgın' },
-  korkmus:  { f:'😨', t:'Korkmuş' },
-  sasirmis: { f:'😲', t:'Şaşırmış' },
-};
-const SCEN = [
-  { who:'🐰', name:'Pamuk', story:'Tavşan Pamuk kumdan kocaman bir kale yaptı. Ama bir dalga geldi ve kaleyi yıktı.',
-    emo:'uzgun', cue:'💧', hint:'Bak, Pamuk\'un gözünden bir damla yaş geliyor. Kalesi yıkılınca nasıl hissetmiş olabilir?',
-    yes:'Evet, Pamuk üzgün. Emek verdiği şey yıkılınca üzülmek çok normal.',
-    helps:[ {i:'🤗',t:'Sarılalım',ok:1,r:'Sarıldın! Pamuk yalnız olmadığını hissetti.'},
-            {i:'🏰',t:'Birlikte yeniden yapalım',ok:1,r:'Birlikte yeni bir kale yaptınız, üstelik daha da büyük!'},
-            {i:'😂',t:'Gülelim',ok:0,r:'Ona gülersek Pamuk daha çok üzülebilir. Başka ne yapabiliriz?'} ] },
-  { who:'🐸', name:'Vırak', story:'Kurbağa Vırak gece birden kocaman bir gök gürültüsü duydu. Gürüm gürüm!',
-    emo:'korkmus', cue:'⚡', hint:'Gök gürültüsü çok yüksek sesliydi. Vırak titriyor. Sence nasıl hissediyor?',
-    yes:'Evet, Vırak korkmuş. Yüksek sesler bazen hepimizi korkutur.',
-    helps:[ {i:'🤝',t:'Elini tutalım',ok:1,r:'Elini tuttun. Vırak artık kendini güvende hissediyor.'},
-            {i:'🔦',t:'Işık yakalım',ok:1,r:'Işığı yaktın, karanlık kaçtı. Vırak gülümsüyor!'},
-            {i:'👻',t:'Bööö diye korkutalım',ok:0,r:'Korkmuş birini korkutursak daha çok korkar. Başka ne yapabiliriz?'} ] },
-  { who:'🦆', name:'Paytak', story:'Ördek Paytak salıncakta sırasını bekledi, bekledi. Ama Kaz salıncaktan hiç inmedi.',
-    emo:'kizgin', cue:'💢', hint:'Paytak ayağını yere vuruyor, yüzü kıpkırmızı. Sence nasıl hissediyor?',
-    yes:'Evet, Paytak kızgın. Sırası gelmeyince kızmak olur. Önemli olan ne yaptığımız.',
-    helps:[ {i:'🌬️',t:'Derin nefes alsın',ok:1,r:'Paytak derin bir nefes aldı ve biraz sakinleşti.'},
-            {i:'🗣️',t:'“Sıra bende” desin',ok:1,r:'Paytak sakince “Sıra bende” dedi. Kaz hemen yer verdi!'},
-            {i:'👊',t:'Kazı itsin',ok:0,r:'İtersek Kaz düşüp canı yanabilir. Başka ne yapabiliriz?'} ] },
-  { who:'🦔', name:'Diken', story:'Bugün Kirpi Diken\'in doğum günü! Arkadaşları ona sürpriz bir parti hazırladı.',
-    emo:'mutlu', cue:'🎈', hint:'Parti, balonlar, pasta! Diken zıplayıp duruyor. Sence nasıl hissediyor?',
-    yes:'Evet, Diken çok mutlu! Sevildiğini bilmek insanı mutlu eder.',
-    helps:[ {i:'🎂',t:'İyi ki doğdun diyelim',ok:1,r:'İyi ki doğdun Diken! Diken kulaklarına kadar gülümsedi.'},
-            {i:'🎁',t:'Resim hediye edelim',ok:1,r:'Diken resmini çok sevdi, odasına asacak.'},
-            {i:'🙈',t:'Görmezden gelelim',ok:0,r:'Görmezden gelirsek Diken kendini yalnız hisseder. Başka ne yapabiliriz?'} ] },
-  { who:'🐱', name:'Mırmır', story:'Kedi Mırmır bir kutu buldu. Kutuyu açınca içinden zıp diye bir yay fırladı!',
-    emo:'sasirmis', cue:'❗', hint:'Mırmır\'ın gözleri kocaman açıldı, ağzı açık kaldı. Sence nasıl hissediyor?',
-    yes:'Evet, Mırmır şaşırmış! Hiç beklemediği bir şey oldu.',
-    helps:[ {i:'😄',t:'Birlikte gülelim',ok:1,r:'İkiniz de kahkahalarla güldünüz. Ne komik bir yaydı!'},
-            {i:'🔍',t:'Kutuyu inceleyelim',ok:1,r:'Kutuyu birlikte incelediniz. Mırmır artık yayın nasıl çalıştığını biliyor.'},
-            {i:'😠',t:'Ona kızalım',ok:0,r:'Mırmır bir şey yapmadı ki, sadece şaşırdı. Başka ne yapabiliriz?'} ] },
-  { who:'🐘', name:'Pırpır', story:'Fil Pırpır\'ın en yakın arkadaşı başka bir ormana taşındı. Artık birlikte oynayamıyorlar.',
-    emo:'uzgun', cue:'💧', hint:'Pırpır hortumunu aşağı sarkıtmış, gözleri yaşlı. Sence nasıl hissediyor?',
-    yes:'Evet, Pırpır üzgün. Sevdiğimiz birini özlemek üzer.',
-    helps:[ {i:'✉️',t:'Mektup gönderelim',ok:1,r:'Birlikte resimli bir mektup gönderdiniz. Arkadaşı çok sevinecek!'},
-            {i:'🤗',t:'Sarılalım',ok:1,r:'Sarıldın. Pırpır yanında bir arkadaşı olduğunu hissetti.'},
-            {i:'🙊',t:'Dalga geçelim',ok:0,r:'Dalga geçersek Pırpır daha çok üzülür. Başka ne yapabiliriz?'} ] },
-];
-const BREATH = [
-  { cycles:3, story:'Ayı Boncuk\'un bal kavanozu yere düştü ve kırıldı. Boncuk çok kızdı! Ona sakinleşmeyi gösterelim.', moods:['😠','😤','😐','😊'] },
-  { cycles:3, story:'Ayı Boncuk yarın pikniğe gidecek. O kadar heyecanlı ki uyuyamıyor! Birlikte nefes alıp sakinleşelim.', moods:['🤩','😃','🙂','😴'] },
-  { cycles:4, story:'Ayı Boncuk karanlıkta bir hışırtı duydu ve korktu. Yavaş nefes, korkuyu küçültür. Haydi birlikte!', moods:['😨','😟','😐','🙂','😊'] },
-];
-const MUSH = [ {c:'#ff6b6b', f:523, n:'kırmızı'}, {c:'#ffd23f', f:659, n:'sarı'}, {c:'#5fd38d', f:784, n:'yeşil'}, {c:'#5aa9ff', f:1047, n:'mavi'} ];
-const MEM_LENS = [[2,3],[3,4],[4,5]];
-const SHARE = [
-  { n:4, friends:[{i:'🐿️',n:'Fındık'},{i:'🐰',n:'Pamuk'}] },
-  { n:6, friends:[{i:'🐿️',n:'Fındık'},{i:'🐰',n:'Pamuk'},{i:'🦔',n:'Diken'}] },
-  { n:9, friends:[{i:'🐿️',n:'Fındık'},{i:'🦉',n:'Hu-hu'},{i:'🐻',n:'Boncuk'}] },
-];
-const STATIONS = [
-  { id:'emotion', who:'🐰', nm:'Duygu Ağacı', run:()=>runEmotion() },
-  { id:'breath',  who:'🐻', nm:'Nefes Balonu', run:()=>runBreath() },
-  { id:'memory',  who:'🦉', nm:'Işık Şarkısı', run:()=>runMemory() },
-  { id:'share',   who:'🐿️', nm:'Paylaşım Sofrası', run:()=>runShare() },
-];
-
-/* ---------------- başlangıç + yoklama ---------------- */
-$('#startBtn').addEventListener('click', () => { audio(); pickVoice(); sfx.twinkle(); checkin(); });
-
-function checkin(){
-  show('s-checkin');
-  const R = {
-    mutlu:  'Harika! Mutluluğunu ormana taşıyalım. Arkadaşlarımız buna çok sevinecek.',
-    uzgun:  'Üzgün hissetmek olur. Ben yanındayım. Birlikte oynamak belki biraz iyi gelir.',
-    kizgin: 'Kızgın hissetmek de olur. İstersen önce Ayı Boncuk\'la balon şişirip sakinleşebiliriz.',
-    korkmus:'Korkmuş olmak olur. Benim ışığım hep yanında, merak etme.',
-    heyecan:'Heyecanlısın! Ben de öyleyim. Haydi ormana uçalım!',
-  };
-  const opts = [['mutlu','😄','Mutlu'],['heyecan','🤩','Heyecanlı'],['uzgun','😢','Üzgün'],['kizgin','😠','Kızgın'],['korkmus','😨','Korkmuş']];
-  const btns = choiceButtons($('#checkinChoices'), opts.map(([k,i,t]) => ({ icon:i, label:t, onPick:(b)=>{
-    lockAll(btns); b.classList.add('yes'); sfx.pop(); sparkleAt(b, 6);
-    say(R[k], () => goMap(true));
-  }})));
-  say('Merhaba! Ben Pıtı, küçük bir ateşböceğiyim. Ormanımız çok karanlık, yardımına ihtiyacım var. Ama önce söyle: bugün nasıl hissediyorsun?');
-}
-
-/* ---------------- harita ---------------- */
-function goMap(intro){
-  show('s-map'); updatePills();
-  const map = $('#map'); map.innerHTML = '';
-  STATIONS.forEach(st => {
-    const done = S.done.has(st.id);
-    const b = document.createElement('button');
-    b.className = 'spot' + (done ? ' done' : '');
-    b.innerHTML = `<span class="lantern"></span><span class="who">${st.who}</span><span class="nm">${st.nm}</span>`;
-    b.setAttribute('aria-label', st.nm + (done ? ', feneri yandı' : ''));
-    if (done) b.disabled = true;
-    b.addEventListener('click', () => { sfx.pop(); st.run(); });
-    map.appendChild(b);
-  });
-  const left = STATIONS.length - S.done.size;
-  $('#mapTitle').textContent = left === STATIONS.length ? 'Hangi arkadaşa gidelim?' : `${left} fener kaldı`;
-  if (intro && S.done.size === 0) {
-    say(S.night === 1
-      ? 'Ormanda dört arkadaşımızın feneri sönmüş. Onlara yardım edersek fenerleri yanar. Hangi arkadaşa gidelim? Sen seç!'
-      : `${S.night}. gece başladı! Arkadaşlarımız yine yardımını bekliyor. Bu gece biraz daha zor. Hangisine gidelim?`);
-  } else if (left > 0) {
-    say(left === 1 ? 'Bir fener kaldı! Son arkadaşımıza gidelim.' : `Çok güzel! ${SAYI[left]} fener kaldı. Şimdi hangisine gidelim?`);
-  }
-}
-$('#backBtn').addEventListener('click', () => { sfx.pop(); goMap(false); });
-
-function finishStation(id, who){
-  S.done.add(id); S.stars++; S.lit++; setLit(); updatePills();
-  show('s-reward'); $('#rewardFriend').textContent = who;
-  sfx.yay(); setTimeout(sfx.twinkle, 400);
-  sparkleAt($('.reward-lantern'), 14);
-  const my = runId;
-  say('Fener yandı! Bir yıldız kazandın. Orman biraz daha aydınlandı.', () => {
-    if (my !== runId) return;
-    if (S.done.size === STATIONS.length) nightEnd(); else goMap(false);
-  });
-}
-
-/* ---------------- 1) Duygu Ağacı ---------------- */
-function pickScenario(){
-  let pool = SCEN.filter((_,i) => !S.usedScen.includes(i));
-  if (!pool.length) { S.usedScen = []; pool = SCEN; }
-  const sc = pool[Math.random()*pool.length|0];
-  S.usedScen.push(SCEN.indexOf(sc)); return sc;
-}
-function runEmotion(){
-  show('s-emotion');
-  const my = runId, total = [1,2,2][S.night-1];
-  const friend = $('#emoFriend'), wrap = friend.parentElement;
-  let k = 0, lastWho = '🐰';
-  next();
-  function clearDeco(){ wrap.querySelectorAll('.cue,.heart').forEach(e=>e.remove()); friend.classList.remove('cheer'); }
-  function next(){
-    if (my !== runId) return;
-    if (k >= total) return finishStation('emotion', lastWho);
-    k++; const sc = pickScenario(); lastWho = sc.who; feel(sc);
-  }
-  function feel(sc){
-    clearDeco(); friend.textContent = sc.who;
-    $('#emoQ').textContent = `${sc.name} nasıl hissediyor?`;
-    const others = shuffle(Object.keys(EMO).filter(e => e !== sc.emo)).slice(0, 2);
-    const opts = shuffle([sc.emo, ...others]);
-    let missed = 0;
-    const btns = choiceButtons($('#emoChoices'), opts.map(e => ({ icon:EMO[e].f, label:EMO[e].t, onPick:(b) => {
-      if (e === sc.emo) {
-        lockAll(btns); b.classList.add('yes'); sfx.yay(); sparkleAt(b, 8);
-        say(sc.yes, () => my === runId && help(sc));
-      } else {
-        b.classList.add('nope'); b.disabled = true; sfx.soft(); missed++;
-        if (!wrap.querySelector('.cue')) { const c = document.createElement('div'); c.className='cue'; c.textContent = sc.cue; wrap.appendChild(c); }
-        say(missed === 1 ? sc.hint : 'Hmm, bir tane daha kaldı. Hangisi olabilir?');
-      }
-    }})));
-    say(`${sc.story} Sence ${sc.name} nasıl hissediyor?`);
-  }
-  function help(sc){
-    $('#emoQ').textContent = sc.name + suffixA(sc.name) + ' ne iyi gelir?';
-    const btns = choiceButtons($('#emoChoices'), shuffle(sc.helps).map(h => ({ icon:h.i, label:h.t, onPick:(b) => {
-      if (h.ok) {
-        lockAll(btns); b.classList.add('yes'); sfx.yay(); sparkleAt(friend, 10);
-        friend.classList.add('cheer');
-        const c = wrap.querySelector('.cue'); if (c) c.remove();
-        const hrt = document.createElement('div'); hrt.className = 'heart'; hrt.textContent = '💛'; wrap.appendChild(hrt);
-        say(h.r + ' Çok naziksin!', () => setTimeout(next, 300));
-      } else {
-        b.classList.add('nope'); b.disabled = true; sfx.soft(); say(h.r);
-      }
-    }})));
-    say(`Peki ${sc.name}${suffixA(sc.name)} ne iyi gelir? Ona nasıl yardım edebiliriz?`);
-  }
-}
-// Türkçe yönelme eki (Pamuk'a, Vırak'a, Diken'e, Mırmır'a, Pırpır'a, Paytak'a)
-function suffixA(name){
-  const v = [...name.toLowerCase()].reverse().find(ch => 'aeıioöuü'.includes(ch));
-  const back = 'aıou'.includes(v);
-  const endsVowel = 'aeıioöuü'.includes(name.slice(-1).toLowerCase());
-  return "'" + (endsVowel ? 'y' : '') + (back ? 'a' : 'e');
-}
-
-/* ---------------- 2) Nefes Balonu ---------------- */
-function runBreath(){
-  show('s-breath');
-  const my = runId, cfg = BREATH[S.night-1];
-  const balloon = $('#balloon'), label = $('#breathLabel'), num = $('#breathN'), mood = $('#bearMood'), dots = $('#breathDots');
-  let done = 0, state = 'idle', prog = 0, valid = false, last = performance.now(), finished = false;
-  mood.textContent = cfg.moods[0]; num.textContent = ''; label.textContent = 'Balona bas ve basılı tut';
-  dots.innerHTML = Array.from({length:cfg.cycles}, () => '<i class="dot"></i>').join('');
-  balloon.style.transform = 'scale(1)';
-  say(cfg.story + ' Balona bas ve basılı tut: burnundan nefes al. Sonra bırak: yavaşça üfle.');
-
-  const down = e => {
-    if (my !== runId || finished) return;
-    e.preventDefault();
-    if (state !== 'in') { state = 'in'; valid = false; label.textContent = 'Burnundan nefes al…'; tone(392,.6,'sine',.06); tone(494,.6,'sine',.05,.25); }
-  };
-  const up = () => {
-    if (my !== runId || state !== 'in') return;
-    valid = prog >= .7;
-    state = 'out';
-    if (valid) { label.textContent = 'Yavaşça üfle…'; tone(494,.8,'sine',.05); tone(392,.9,'sine',.05,.35); }
-    else { label.textContent = 'Biraz daha uzun tut'; say('Biraz daha uzun tut ki balon kocaman olsun. Bir, iki, üç!'); }
-  };
-  balloon.onpointerdown = down;
-  balloon.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') down(e); };
-  balloon.onkeyup = e => { if (e.key === ' ' || e.key === 'Enter') up(); };
-  window.addEventListener('pointerup', up);
-  window.addEventListener('pointercancel', up);
-  balloon.oncontextmenu = e => e.preventDefault();
-
-  function frame(now){
-    if (my !== runId) { cleanup(); return; }
-    const dt = Math.min(.1, (now - last) / 1000); last = now;
-    if (state === 'in')  prog = Math.min(1, prog + dt/3);
-    if (state === 'out') prog = Math.max(0, prog - dt/3.5);
-    balloon.style.transform = `scale(${1 + prog*.85})`;
-    num.textContent = state === 'in' ? Math.min(3, Math.floor(prog*3) + 1) : (state === 'out' && valid ? '🌬️' : '');
-    if (state === 'out' && prog === 0) {
-      state = 'idle';
-      if (valid) {
-        done++; dots.children[done-1].classList.add('on'); mood.textContent = cfg.moods[Math.min(done, cfg.moods.length-1)];
-        sfx.pop(); sparkleAt(dots.children[done-1], 4);
-        if (done >= cfg.cycles) {
-          finished = true; cleanup(); mood.textContent = cfg.moods[cfg.moods.length-1];
-          $('#bear').classList.add('friend','cheer');
-          label.textContent = 'Boncuk sakinleşti';
-          say('Bak, Boncuk sakinleşti! Sen de zor bir anda balonu hatırla: yavaşça al, yavaşça ver.', () => { $('#bear').classList.remove('cheer'); finishStation('breath','🐻'); });
-          return;
-        }
-        label.textContent = 'Balona bas ve basılı tut';
-        say(done === cfg.cycles - 1 ? 'Çok güzel! Son bir nefes daha.' : 'Harika! Boncuk biraz sakinleşti. Bir daha yapalım.');
-      } else {
-        label.textContent = 'Balona bas ve basılı tut';
-      }
-    }
-    requestAnimationFrame(frame);
-  }
-  function cleanup(){ window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); }
-  requestAnimationFrame(t => { last = t; frame(t); });
-}
-
-/* ---------------- 3) Işık Şarkısı ---------------- */
-function runMemory(){
-  show('s-memory');
-  const my = runId, lens = MEM_LENS[S.night-1];
-  const box = $('#mushrooms'), q = $('#memQ'), prog = $('#memProg');
-  let round = 0, seq = [], pos = 0, miss = 0, locked = true;
-  box.innerHTML = '';
-  const els = MUSH.map((m, i) => {
-    const b = document.createElement('button'); b.className = 'mush'; b.style.setProperty('--c', m.c);
-    b.setAttribute('aria-label', m.n + ' mantar');
-    b.innerHTML = '<span class="cap"></span><span class="stem"></span>';
-    b.addEventListener('pointerdown', e => { e.preventDefault(); tap(i); });
-    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(i); } });
-    box.appendChild(b); return b;
-  });
-  const flash = (i, ms=420) => { els[i].classList.add('on'); tone(MUSH[i].f, .45, 'triangle', .14); setTimeout(() => els[i].classList.remove('on'), ms); };
-  const drawProg = () => { prog.innerHTML = seq.map((_,j) => `<i class="${j < pos ? 'on' : ''}"></i>`).join(''); };
-  const clearHint = () => els.forEach(e => e.classList.remove('hint'));
-
-  say('Baykuş Hu-hu bir ışık şarkısı biliyor. Mantarlar sırayla yanacak. İyi dinle, iyi bak, sonra sen aynısını çal!', () => my === runId && newSeq());
-
-  function newSeq(){
-    const len = lens[round]; seq = [];
-    while (seq.length < len) { const n = Math.random()*4|0; if (seq.length && seq[seq.length-1] === n) continue; seq.push(n); }
-    pos = 0; miss = 0; play();
-  }
-  function play(){
-    locked = true; clearHint(); pos = 0; drawProg(); q.textContent = 'İyi dinle, iyi bak';
-    seq.forEach((n, j) => setTimeout(() => { if (my === runId) flash(n); }, 700 + j*800));
-    setTimeout(() => {
-      if (my !== runId) return;
-      locked = false; q.textContent = 'Şimdi sıra sende!'; say('Şimdi sıra sende!');
-      if (miss >= 2) els[seq[0]].classList.add('hint');
-    }, 700 + seq.length*800);
-  }
-  function tap(i){
-    if (my !== runId) return;
-    flash(i, 300);
-    if (locked) return;
-    clearHint();
-    if (i === seq[pos]) {
-      pos++; drawProg();
-      if (pos === seq.length) {
-        locked = true; round++; sfx.yay(); sparkleAt(box, 10); q.textContent = 'Harika!';
-        if (round >= lens.length) {
-          q.textContent = 'Hu-hu çok mutlu!';
-          say('Bravo! Hu-hu şarkısını sana öğretti. Belleğin bir fener gibi parlıyor!', () => finishStation('memory','🦉'));
-        } else {
-          say('Harika! Şimdi biraz daha uzun bir şarkı.', () => my === runId && newSeq());
-        }
-      } else if (miss >= 2) els[seq[pos]].classList.add('hint');
-    } else {
-      locked = true; miss++; sfx.soft(); q.textContent = 'Bir daha dinleyelim';
-      say(miss >= 2 ? 'Hı hı. Bu sefer sana parlayarak yardım edeceğim. Bir daha dinleyelim.' : 'Hı hı, şarkı biraz karıştı. Birlikte bir daha dinleyelim.', () => my === runId && play());
-    }
-  }
-}
-
-/* ---------------- 4) Paylaşım Sofrası ---------------- */
-function runShare(){
-  show('s-share');
-  const my = runId, cfg = SHARE[S.night-1], P = cfg.friends.length;
-  let basket = cfg.n, counts = Array(P).fill(0), finished = false;
-  const basketEl = $('#basket'), platesEl = $('#plates');
-  platesEl.innerHTML = '';
-  const plates = cfg.friends.map((f, idx) => {
-    const p = document.createElement('div'); p.className = 'plate';
-    p.innerHTML = `<div class="head"><span>${f.i}</span><span class="mood">🙂</span></div>
-      <button class="dish" aria-label="${f.n} tabağına çilek koy"></button><div class="cnt">0</div>`;
-    p.querySelector('.dish').addEventListener('click', e => { if (e.target.closest('.berry')) return; add(idx); });
-    platesEl.appendChild(p); return p;
-  });
-  render();
-  say(`Sincap Fındık ${SAYI[cfg.n]} çilek topladı ve arkadaşlarıyla paylaşmak istiyor. Bir tabağa dokun, çilek koy. Fazla koyarsan çileğe dokunup geri alabilirsin. Herkes aynı sayıda alsın!`);
-
-  function add(idx){
-    if (my !== runId || finished) return;
-    if (basket === 0) { sfx.soft(); say('Sepette çilek kalmadı. Fazla olan tabaktan çileğe dokunup geri alabilirsin.'); return; }
-    basket--; counts[idx]++; tone(660 + counts[idx]*60, .15, 'triangle', .12);
-    render(); say(SAYI[counts[idx]] || String(counts[idx]), check);
-  }
-  function remove(idx){
-    if (my !== runId || finished || counts[idx] === 0) return;
-    counts[idx]--; basket++; tone(440, .15, 'sine', .1);
-    render(); say(`${cfg.friends[idx].n}${suffixDa(cfg.friends[idx].n)} ${SAYI[counts[idx]]} çilek kaldı.`);
-  }
-  function render(){
-    basketEl.innerHTML = basket ? Array.from({length:basket}, () => '<span>🍓</span>').join('') : '<span class="empty">Sepet boş</span>';
-    const max = Math.max(...counts), allEq = counts.every(c => c === counts[0]);
-    plates.forEach((p, idx) => {
-      const dish = p.querySelector('.dish');
-      dish.innerHTML = '';
-      for (let k = 0; k < counts[idx]; k++) {
-        const b = document.createElement('span'); b.className = 'berry'; b.textContent = '🍓'; b.setAttribute('role','button');
-        b.setAttribute('aria-label','Çileği geri al');
-        b.addEventListener('click', e => { e.stopPropagation(); remove(idx); });
-        dish.appendChild(b);
-      }
-      p.querySelector('.cnt').textContent = counts[idx];
-      p.querySelector('.mood').textContent = (counts[idx] < max) ? '😕' : (max === 0 ? '🙂' : '😊');
-      p.classList.toggle('fair', basket === 0 && allEq);
-    });
-  }
-  function check(){
-    if (my !== runId || finished || basket !== 0) return;
-    if (counts.every(c => c === counts[0])) {
-      finished = true; sfx.yay(); sparkleAt(platesEl, 14);
-      say(`Herkese ${SAYI[counts[0]]} çilek! Adil paylaştın, herkes mutlu. Paylaşınca çilekler daha tatlı olur.`, () => finishStation('share','🐿️'));
-    } else {
-      sfx.soft();
-      const low = cfg.friends[counts.indexOf(Math.min(...counts))].n;
-      say(`Hmm, bak, ${low} daha az aldı ve biraz üzüldü. Herkes aynı sayıda alsın diye çok olan tabaktan bir çilek geri alalım mı?`);
-    }
-  }
-}
-function suffixDa(name){
-  const v = [...name.toLowerCase()].reverse().find(ch => 'aeıioöuü'.includes(ch));
-  const hard = 'çfhkpsşt'.includes(name.slice(-1).toLowerCase());
-  return "'" + (hard ? 't' : 'd') + ('aıou'.includes(v) ? 'a' : 'e');
-}
-
-/* ---------------- gece sonu ---------------- */
-function nightEnd(){
-  show('s-night'); updatePills();
-  const nb = $('#nextNightBtn'); nb.hidden = true;
-  const btns = choiceButtons($('#nightChoices'), STATIONS.map(st => ({ icon:st.who, label:st.nm, onPick:(b) => {
-    lockAll(btns); b.classList.add('yes'); sfx.twinkle(); sparkleAt(b, 6);
-    const R = {
-      emotion:'Ben de! Arkadaşlarının ne hissettiğini anlamak çok güzel bir yetenek.',
-      breath:'Ben de! Nefes balonu sakinleşmenin süper gücü.',
-      memory:'Ben de! Hu-hu\'nun şarkısını çok güzel hatırladın.',
-      share:'Ben de! Paylaşınca herkesin yüzü gülüyor.',
-    };
-    if (S.night < NIGHTS) {
-      say(R[st.id] + ' Bu gecenin bütün fenerleri yandı. Biraz dinlenip yeni geceye geçebiliriz.', () => { nb.hidden = false; });
-    } else {
-      say(R[st.id], finale);
-    }
-  }})));
-  say(`Bu gecenin dört feneri de yandı! Sence bu gece en çok hangisi hoşuna gitti? Doğru cevap yok, sen seç.`);
-}
-$('#nextNightBtn').addEventListener('click', () => {
-  sfx.twinkle(); S.night++; S.done.clear(); goMap(true);
-});
-function finale(){
-  show('s-final'); updatePills(); S.lit = 12; setLit();
-  $('#finalSub').textContent = `Üç gecede ${S.stars} fener yaktın. Bütün orman senin yardımlarınla ışıl ışıl oldu.`;
-  sfx.yay(); setTimeout(sfx.twinkle, 500);
-  const badge = document.querySelector('.badge'); setTimeout(() => sparkleAt(badge, 20), 200);
-  say('Tebrikler! Bütün orman ışıl ışıl oldu. Arkadaşlarına sarıldın, sakinleşmeyi gösterdin, şarkıları hatırladın ve adil paylaştın. Sen gerçek bir Işık Kahramanısın!');
-}
-$('#againBtn').addEventListener('click', () => {
-  Object.assign(S, { night:1, stars:0, lit:0, usedScen:[] }); S.done.clear(); setLit(); updatePills(); sfx.pop(); checkin();
-});
-
-/* ---------------- üst çubuk ---------------- */
-$('#soundBtn').addEventListener('click', () => {
-  soundOn = !soundOn;
-  $('#waves').style.display = soundOn ? '' : 'none';
-  $('#soundBtn').setAttribute('aria-label', soundOn ? 'Sesi kapat' : 'Sesi aç');
-  if (!soundOn && 'speechSynthesis' in window) speechSynthesis.cancel();
-});
-const panel = $('#parentPanel');
-$('#parentBtn').addEventListener('click', () => { panel.hidden = false; $('#closeParent').focus(); });
-$('#closeParent').addEventListener('click', () => { panel.hidden = true; });
-panel.addEventListener('click', e => { if (e.target === panel) panel.hidden = true; });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') panel.hidden = true; });
-
-updatePills(); setLit();
-})();
-</script>
-
+<script src="js/content.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
