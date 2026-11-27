@@ -29,7 +29,7 @@ Uygulamada **hiçbir ses kaydı yok**. Pıtı'nın cümlelerini telefonun ya da 
   - **Android:** Ayarlar → Metin okuma çıkışı → Türkçe ses verisini yükle
 - Ses ve tonun kalitesi cihaza göre değişir. Aynı telefonda her zaman aynı ses kullanılır.
 
-**Uygulamaya dönüştürürken (Capacitor):** iPhone'da tarayıcının konuşma özelliği uygulama içinde de çalışır. Android'in uygulama içi tarayıcısı bu özelliği desteklemez; orada cihazın sesine ulaşmak için `@capacitor-community/text-to-speech` eklentisi eklenmeli. Eklenti yine cihazın kendi sesini kullanır, lisans durumu değişmez. Bu değişiklik yalnızca `js/game.js` içindeki `speakTTS` fonksiyonunu etkiler.
+**Mağaza uygulamasında:** iOS ve Android uygulaması `../isik-ormani-app` klasöründedir. Orada cihazın sesine `@capacitor-community/text-to-speech` eklentisiyle ulaşılır (Android'in uygulama içi tarayıcısında konuşma özelliği olmadığı için). Eklenti yine cihazın kendi sesini kullanır. Oyun kodu uygulamada olup olmadığını kendisi anlar; ayrıca bir şey yapmanız gerekmez.
 
 ## Bilgisayarda denemek
 

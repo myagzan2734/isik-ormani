@@ -59,31 +59,75 @@
 
   /* ---------------- seslendirme: cihazın kendi Türkçe sesi ----------------
    * Uygulama hiçbir ses kaydı içermez; cümleleri telefonun/tabletin kendi
-   * konuşma motoru okur. Kadın sesi varsa o seçilir, büyükler panelinden değiştirilebilir. */
-  const HAS_TTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-  const RATE = 0.86, PITCH = 1.12; // biraz yavaş ve hafif ince: yumuşak, sakin bir anlatım
+   * konuşma motoru okur. Kadın sesi varsa o seçilir, büyükler panelinden değiştirilebilir.
+   * Mağaza uygulamasında (Capacitor) cihaz sesine @capacitor-community/text-to-speech
+   * eklentisiyle ulaşılır; çünkü Android'in uygulama içi tarayıcısında konuşma özelliği yoktur. */
+  const CAP = window.Capacitor;
+  const NATIVE = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
+  const NTTS = NATIVE && CAP.Plugins ? CAP.Plugins.TextToSpeech : null;
+  const PLATFORM = NATIVE && CAP.getPlatform ? CAP.getPlatform() : 'web';
+  const HAS_WEB_TTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  const HAS_TTS = !!NTTS || HAS_WEB_TTS;
+  const RATE = NTTS ? 0.9 : 0.86, PITCH = 1.12; // biraz yavaş ve hafif ince: yumuşak, sakin bir anlatım
   const FEMALE = /yelda|emel|filiz|seda|female|kadın|woman|google türkçe|google turkish/i;
   const MALE = /\b(ahmet|tolga|cem|male|erkek|man)\b/i;
   const bubble = $('#bubble'), pitiEl = $('#piti');
-  let lastLine = '', speakTok = 0, voices = [];
+  let lastLine = '', speakTok = 0, voices = [], nativeTok = 0, nativeTr = true, nativeLoading = null, nativeTries = 0;
+  const trSort = (list) => list.filter((v) => /^tr/i.test(v.lang)).sort((a, b) => score(b) - score(a));
   function loadVoices() {
-    if (!HAS_TTS) return;
-    voices = speechSynthesis.getVoices().filter((v) => /^tr/i.test(v.lang));
+    if (NTTS) {
+      if (nativeLoading) return;
+      nativeLoading = (async () => {
+        let bound = false;
+        try {
+          // Android'de ses motoru uygulama açıldıktan biraz sonra hazır olur; hazır değilken bu çağrı hata verir
+          const r = await NTTS.getSupportedVoices();
+          // eklenti sesi listedeki sırasıyla (index) seçer; bu yüzden sırayı saklıyoruz
+          voices = trSort((r.voices || []).map((v, i) => Object.assign({}, v, { index: i })));
+          const s = await NTTS.isLanguageSupported({ lang: 'tr-TR' });
+          nativeTr = !!s.supported || voices.length > 0;
+          bound = true;
+        } catch (e) { /* motor henüz hazır değil */ }
+        nativeLoading = null;
+        if (!bound && nativeTries++ < 20) setTimeout(loadVoices, 1000); // hazır olana kadar tekrar dene
+        if (window.__onVoices) window.__onVoices();
+      })();
+      return;
+    }
+    if (!HAS_WEB_TTS) return;
     // kadın sesleri ve cihaz içi (internetsiz) sesler öne
-    voices.sort((a, b) => score(b) - score(a));
+    voices = trSort(speechSynthesis.getVoices());
   }
   function score(v) { return (FEMALE.test(v.name) ? 4 : 0) - (MALE.test(v.name) ? 4 : 0) + (v.localService ? 1 : 0); }
   function currentVoice() {
-    if (!voices.length) loadVoices();
+    if (!voices.length && !NTTS) loadVoices();
     return voices.find((v) => v.voiceURI === P.voiceURI) || voices[0] || null;
   }
-  if (HAS_TTS) { loadVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', loadVoices); }
+  loadVoices();
+  if (!NTTS && HAS_WEB_TTS && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', loadVoices);
 
   // Uzun metni cümlelere böler: bazı tarayıcılar uzun konuşmayı yarıda keser
   const sentences = (t) => (t.match(/[^.!?…]+[.!?…]*[”"']?/g) || [t]).map((s) => s.trim()).filter(Boolean);
+  function speakNative(text, onEnd) {
+    if (!nativeTr) return false; // cihazda Türkçe ses yok: yazı ekranda kalır
+    const v = currentVoice(), my = ++nativeTok;
+    (async () => {
+      try {
+        for (const part of sentences(text)) {
+          if (my !== nativeTok) return;
+          const opt = { text: part, lang: (v && v.lang) || 'tr-TR', rate: RATE, pitch: PITCH, volume: 1, category: 'playback' };
+          if (v) opt.voice = v.index;
+          await NTTS.speak(opt);
+        }
+      } catch (e) { /* durduruldu ya da hata: yine de devam */ }
+      if (my === nativeTok && onEnd) onEnd();
+    })();
+    return true;
+  }
   function speakTTS(text, onEnd) {
+    if (NTTS) return speakNative(text, onEnd);
     const v = currentVoice();
-    if (!HAS_TTS || !v) return false;
+    if (!HAS_WEB_TTS || !v) return false;
     try {
       speechSynthesis.cancel();
       const parts = sentences(text);
@@ -96,7 +140,12 @@
       return true;
     } catch (e) { return false; }
   }
-  const stopTTS = () => { try { if (HAS_TTS) speechSynthesis.cancel(); } catch (e) { /* yok */ } };
+  const stopTTS = () => {
+    try {
+      if (NTTS) { nativeTok++; NTTS.stop().catch(() => {}); }
+      else if (HAS_WEB_TTS) speechSynthesis.cancel();
+    } catch (e) { /* yok */ }
+  };
 
   function say(text, cb) {
     text = C.norm(text);
@@ -578,16 +627,21 @@
     const sel = $('#voiceSel'), note = $('#voiceNote'), cur = currentVoice();
     sel.innerHTML = voices.map((v) => `<option value="${v.voiceURI.replace(/"/g, '&quot;')}">${v.name}${FEMALE.test(v.name) ? ' (kadın)' : ''}</option>`).join('');
     if (cur) sel.value = cur.voiceURI;
-    sel.disabled = $('#voiceTest').disabled = !voices.length;
+    sel.disabled = !voices.length;
+    $('#voiceTest').disabled = NTTS ? !nativeTr : !voices.length;
+    const noTr = NTTS ? !nativeTr : !voices.length;
+    $('#voiceInstall').hidden = !(PLATFORM === 'android' && noTr);
     note.textContent = !HAS_TTS
       ? 'Bu tarayıcı konuşma özelliğini desteklemiyor. Yazılar ekranda görünür; çocuğa siz okuyabilirsiniz.'
-      : !voices.length
+      : noTr
         ? 'Bu cihazda Türkçe ses bulunamadı. iPhone/iPad: Ayarlar → Erişilebilirlik → Seslendirilen İçerik → Sesler → Türkçe. Android: Ayarlar → Metin okuma çıkışı → Türkçe ses verisini yükleyin.'
         : 'Ses listesi cihaza göre değişir. “(kadın)” yazmayan seslerin cinsiyetini cihaz bildirmiyor olabilir; Dinle düğmesiyle deneyebilirsiniz.';
   }
+  window.__onVoices = () => { if (!panel.hidden) fillVoices(); };
+  $('#voiceInstall').addEventListener('click', () => { if (NTTS) NTTS.openInstall().catch(() => {}); });
   $('#voiceSel').addEventListener('change', (e) => { P.voiceURI = e.target.value; save(); speakTTS('Merhaba! Ben Pıtı.'); });
   $('#voiceTest').addEventListener('click', () => { speakTTS('Merhaba! Ben Pıtı, küçük bir ateşböceğiyim.'); });
-  if (HAS_TTS && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', () => { if (!panel.hidden) fillVoices(); });
+  if (!NTTS && HAS_WEB_TTS && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', () => { if (!panel.hidden) fillVoices(); });
   $('#closeParent').addEventListener('click', () => { panel.hidden = true; });
   $('#resetBtn').addEventListener('click', () => { $('#resetBtn').hidden = true; $('#resetConfirm').hidden = false; });
   $('#resetNo').addEventListener('click', () => { $('#resetBtn').hidden = false; $('#resetConfirm').hidden = true; });

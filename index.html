@@ -162,6 +162,7 @@
     <div class="voice-row">
       <select id="voiceSel" aria-label="Türkçe ses"></select>
       <button class="pp-btn" id="voiceTest">Dinle</button>
+      <button class="pp-btn" id="voiceInstall" hidden>Türkçe ses yükle</button>
     </div>
     <p class="voice-note" id="voiceNote"></p>
 
@@ -200,8 +201,15 @@
     <p><strong>3–4 yaş:</strong> Yanında oturun; günde bir bölüm (5 fener) yeterli. Seçimlerini sesli yorumlayın: “Pamuk'a sarıldın, çok nazikçe.”<br>
     <strong>5–6 yaş:</strong> Kendi başına oynayabilir. Paylaşımda “Neden herkes aynı sayıda aldı?” diye sorarak düşüncesini anlatmasını isteyin.</p>
 
-    <h3>Gizlilik</h3>
-    <p>Oyun reklam içermez, internete bağlanmaz, hiçbir veri toplamaz ve dışarıya bağlantı vermez. İlerleme ve resimler yalnızca bu cihazda saklanır.</p>
+    <h3>Gizlilik politikası</h3>
+    <ul>
+      <li>Hiçbir kişisel veri toplanmaz, saklanmaz ve paylaşılmaz. Ad, yaş, konum, fotoğraf, ses kaydı ya da cihaz kimliği istenmez.</li>
+      <li>Reklam, uygulama içi satın alma, hesap açma, kullanım istatistiği ve dış bağlantı yoktur. Uygulama internete bağlanmaz ve izin istemez.</li>
+      <li>Yanan fenerler, boyanan resimler ve seçilen ses yalnızca bu cihazda saklanır. Yukarıdaki “İlerlemeyi sıfırla” düğmesiyle ya da uygulamayı silerek hepsini silebilirsiniz.</li>
+      <li>Cümleleri cihazın kendi metin okuma özelliği okur; ona yalnızca oyundaki hazır cümleler iletilir. Bu özellik cihaz üreticisinin kendi gizlilik koşullarına tabidir.</li>
+    </ul>
+    <p>Politikanın tamamı: <span class="pp-url">isik-ormani sitesindeki “privacy.html” sayfası</span><br>
+    İletişim: <span class="pp-url">muhsinyazgan@hotmail.com.tr</span></p>
   </div>
 </div>
 
@@ -209,7 +217,9 @@
 <script src="js/art.js"></script>
 <script src="js/game.js"></script>
 <script>
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+// Mağaza uygulamasında dosyalar zaten cihazda; çevrimdışı önbelleğe gerek yok
+const inApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+if (!inApp && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 </script>

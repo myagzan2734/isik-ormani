@@ -1,7 +1,7 @@
 // Pıtı'nın Işık Ormanı — çevrimdışı çalışma için service worker.
 // Oyunu güncellediğinizde aşağıdaki sürüm numarasını bir artırın (v3 -> v4),
 // böylece telefonlar yeni sürümü indirir.
-const CACHE = 'isik-ormani-v3';
+const CACHE = 'isik-ormani-v7';
 
 const CORE = [
   './', './index.html', './manifest.webmanifest', './css/style.css', './fonts/fonts.css',

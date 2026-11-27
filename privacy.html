@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gizlilik Politikası — Pıtı'nın Işık Ormanı</title>
+<meta name="description" content="Pıtı'nın Işık Ormanı uygulamasının gizlilik politikası: hiçbir kişisel veri toplanmaz.">
+<meta name="theme-color" content="#121638">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  /* Sade, okunaklı bir belge sayfası: üstte gece bandı, altında kâğıt. */
+  :root{
+    --night:#121638; --glow:#ffd56b; --paper:#f7f3ea; --ink:#24224a; --muted:#5a5680; --line:#ddd5c4; --accent:#2a316e; --ok:#1f7a5a;
+    --display:"Baloo 2", "Arial Rounded MT Bold", system-ui, sans-serif;
+    --body:"Nunito", "Segoe UI", system-ui, sans-serif;
+    color-scheme:light;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{background:var(--paper)}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+  .band{background:var(--night);color:#fff8e7;padding-block:calc(env(safe-area-inset-top,0px) + 28px) 30px;
+    padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px))}
+  .band .in, main{max-width:720px;margin:0 auto}
+  .app{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:800;color:var(--glow);font-size:1.15rem}
+  .app img{width:44px;height:44px;border-radius:12px}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,2.6rem);line-height:1.05;margin:14px 0 6px;text-wrap:balance}
+  .meta{color:#c9cbef;font-size:.95rem;margin:0}
+  main{padding-block:28px 56px;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px))}
+  .summary{border:2px solid var(--ok);border-radius:18px;padding:16px 20px;background:#fff;margin-bottom:28px}
+  .summary h2{margin:0 0 6px;font-size:1.2rem;color:var(--ok)}
+  .summary ul{margin:0;padding-left:20px}
+  h2{font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.2;color:var(--accent);margin:30px 0 6px;text-wrap:balance}
+  p,li{max-width:66ch}
+  p{margin:0 0 12px}
+  ul{margin:0 0 12px;padding-left:22px}
+  a{color:var(--accent)}
+  hr{border:0;border-top:1px solid var(--line);margin:40px 0 8px}
+  .en h2{color:var(--muted)}
+  .lang{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0}
+  .contact{font-family:var(--display);font-weight:700;font-size:1.1rem;user-select:all}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="in">
+    <div class="app"><img src="icons/icon-192.png" alt="">Pıtı'nın Işık Ormanı</div>
+    <h1>Gizlilik Politikası</h1>
+    <p class="meta">Son güncelleme: 27 Kasım 2026 · iOS, Android ve web sürümü için geçerlidir</p>
+  </div>
+</header>
+
+<main>
+  <section class="summary" aria-labelledby="ozet">
+    <h2 id="ozet">Kısaca</h2>
+    <ul>
+      <li>Hiçbir kişisel veri toplamıyoruz, saklamıyoruz ve kimseyle paylaşmıyoruz.</li>
+      <li>Uygulamada reklam, uygulama içi satın alma, hesap açma ya da kullanım istatistiği yok.</li>
+      <li>Uygulama internete bağlanmaz ve hiçbir izin istemez.</li>
+      <li>Oyundaki ilerleme ve çocuğun boyadığı resimler yalnızca kendi cihazında kalır.</li>
+    </ul>
+  </section>
+
+  <h2>Uygulama hakkında</h2>
+  <p>Pıtı'nın Işık Ormanı, 3–6 yaş arası çocuklar için hazırlanmış bir eğitici oyundur. Çocuk; duyguları tanıma, sakin nefes alma, bellek, eşit paylaşma ve boyama etkinlikleriyle orman arkadaşlarına yardım eder.</p>
+
+  <h2>Topladığımız bilgiler</h2>
+  <p>Hiçbir bilgi toplamıyoruz. Uygulama ad, yaş, e-posta, konum, fotoğraf, ses kaydı, cihaz kimliği ya da benzeri hiçbir kişisel bilgi istemez ve bunlara erişmez. Kamera, mikrofon, konum ya da rehber izni istemez. Android sürümü internet izni bile istemez.</p>
+
+  <h2>Cihazda saklanan bilgiler</h2>
+  <p>Oyunun çalışması için şu bilgiler <strong>yalnızca çocuğun kullandığı cihazda</strong> saklanır ve hiçbir yere gönderilmez:</p>
+  <ul>
+    <li>Hangi seviyelerin tamamlandığı (yanan fenerler)</li>
+    <li>Boyama etkinliğinde yapılan resimler</li>
+    <li>Büyükler bölümünde seçilen konuşma sesi</li>
+  </ul>
+  <p>Bu bilgileri Büyükler bölümündeki <strong>İlerlemeyi sıfırla</strong> düğmesiyle ya da uygulamayı silerek tamamen silebilirsiniz.</p>
+
+  <h2>Seslendirme</h2>
+  <p>Pıtı'nın cümlelerini cihazın kendi metin okuma (konuşma) özelliği okur. Uygulama bu özelliğe yalnızca oyunda önceden yazılmış cümleleri iletir; çocuğa ait hiçbir bilgi iletilmez. Metin okuma özelliği cihazın işletim sisteminin bir parçasıdır ve cihaz üreticisinin (Apple ya da Google gibi) kendi gizlilik koşullarına tabidir.</p>
+
+  <h2>Reklam, üçüncü taraflar ve bağlantılar</h2>
+  <p>Uygulamada reklam yoktur. Reklam, analiz, takip ya da sosyal medya hizmeti kullanılmaz. Uygulama içinde dış internet sitelerine bağlantı ya da satın alma yoktur. Büyüklere yönelik bölüm, çocukların kolayca açamaması için basit bir toplama sorusuyla korunur.</p>
+
+  <h2>Web sürümü</h2>
+  <p>Oyunun web sürümü GitHub Pages üzerinde yayınlanır. Sayfayı açtığınızda GitHub, her internet sitesinde olduğu gibi teknik bağlantı kayıtları (ör. IP adresi) tutabilir; bu kayıtlar <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Gizlilik Bildirimi</a>'ne tabidir. Oyunun kendisi web sürümünde de hiçbir bilgi toplamaz ve göndermez.</p>
+
+  <h2>Çocukların gizliliği</h2>
+  <p>Uygulama çocuklar için tasarlanmıştır ve hiçbir kişisel veri işlemez. Bu nedenle ebeveyn onayı gerektiren bir veri toplama işlemi yoktur. Apple App Store “Çocuklar” kategorisi ve Google Play “Aileler” politikasının gerekliliklerine uygun olacak şekilde hazırlanmıştır.</p>
+
+  <h2>Değişiklikler</h2>
+  <p>Bu politikada bir değişiklik olursa bu sayfayı güncelleyip üstteki tarihi değiştiririz. Uygulamaya veri toplayan bir özellik eklenirse, eklenmeden önce bu sayfada açıkça belirtilir.</p>
+
+  <h2>İletişim</h2>
+  <p>Sorularınız için bize yazabilirsiniz:</p>
+  <p class="contact" id="contact">muhsinyazgan@hotmail.com.tr</p>
+
+  <hr>
+  <div class="en" lang="en">
+    <p class="lang">English summary</p>
+    <h2>Privacy Policy</h2>
+    <p><strong>Pıtı'nın Işık Ormanı</strong> (“Pıtı's Forest of Lights”) is an educational game for children aged 3–6. We do not collect, store or share any personal information. The app has no ads, no in-app purchases, no accounts, no analytics and no third-party services. It requests no permissions and does not connect to the internet.</p>
+    <p>Game progress, the child's drawings and the chosen speech voice are stored only on the device and never leave it. Parents can erase them with the “Reset progress” button in the grown-ups area (protected by a parental gate) or by deleting the app.</p>
+    <p>Spoken lines are read aloud by the device's built-in text-to-speech engine. The app passes only the game's pre-written sentences to it, never information about the child. The web version is hosted on GitHub Pages, which may keep standard server logs under GitHub's own privacy statement.</p>
+    <p>Contact: <span class="contact">muhsinyazgan@hotmail.com.tr</span></p>
+  </div>
+</main>
+</body>
+</html>
