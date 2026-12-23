@@ -218,4 +218,25 @@ svg{display:block}
   .node{width:66px;height:66px;font-size:1.2rem}
 }
 @media (max-height:640px){ .piti{width:60px;height:60px} .replay{width:48px;height:48px} .scene{gap:10px} .friend .char{width:110px} .canvas-wrap{width:min(100%,46vh)} }
+/* dar telefonlar: dört tabak yan yana, kaydırma gerekmesin */
+@media (max-width:480px){
+  .mushrooms{gap:4px} .mush .cap{width:min(100%,17vw)}
+  .plates.four{width:100%;gap:6px;flex-wrap:nowrap} .plates.four .plate{width:auto;flex:1 1 0;min-width:0;padding:8px 2px;border-radius:20px}
+  .plates.four .char{width:52px;height:52px} .plates.four .dish{padding:8px 2px;border-radius:26px}
+  .plates.four .berry{width:28px;height:28px} .plates.four .berry .item{width:26px;height:26px}
+}
+@media (max-height:640px) and (max-width:480px){ .basket .item{width:32px;height:32px} .basket{min-height:48px} .balloon{width:112px;height:112px} .sw{width:36px;height:36px} .canvas-wrap{width:min(100%,38vh)} }
+/* yan çevrilmiş telefon */
+@media (max-height:480px) and (orientation:landscape){
+  .top{padding-block:4px} .narrator{padding-block:4px 6px} .piti{width:48px;height:48px}
+  .bubble{font-size:.95rem;min-height:44px;padding:6px 12px;max-height:3.2rem;overflow-y:auto}
+  .scene{gap:6px;padding-block:4px} .q{font-size:1.25rem} .friend.sm{display:none} .friend .char{width:72px}
+  .choice .ic svg{max-height:56px} .balloon{width:72px;height:72px} .balloon .n{font-size:1.8rem} .breath-area{gap:36px} .breath-area .hint-label{min-height:1.2em} #s-breath .dots{margin-top:26px}
+  .mush .cap{width:min(100%,84px)} .mush .stem{height:26px}
+  .basket{max-width:none;min-height:44px;padding:4px 12px} .basket .item{width:28px;height:28px}
+  .plates{flex-wrap:nowrap} .plate{padding:4px} .plate .char{width:40px;height:40px} .plate .dish{min-height:56px;padding:4px 8px;border-radius:26px}
+  .plate .berry{width:24px;height:24px} .plate .berry .item{width:22px;height:22px} .plate .cnt{font-size:1rem;line-height:1}
+  #s-color{flex-direction:row;flex-wrap:wrap} .canvas-wrap{width:52vh} .palette{max-width:250px} .color-actions{flex-direction:column;gap:8px}
+  .big.done-btn{font-size:1.1rem;padding:8px 20px}
+}
 @media (prefers-reduced-motion:reduce){ *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important} }
