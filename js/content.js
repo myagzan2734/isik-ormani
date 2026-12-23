@@ -37,7 +37,8 @@
     heyecanli: 'Heyecanlı', utanmis: 'Utanmış', gururlu: 'Gururlu', kiskanc: 'Kıskanç',
   };
   // Birbirine çok benzeyen duygular aynı soruda yan yana çıkmasın
-  const EMO_GROUPS = [['mutlu', 'heyecanli', 'gururlu'], ['korkmus', 'sasirmis'], ['uzgun', 'utanmis']];
+  const EMO_GROUPS = [['mutlu', 'heyecanli', 'gururlu'], ['korkmus', 'sasirmis'], ['uzgun', 'utanmis'],
+    ['kiskanc', 'uzgun'], ['kiskanc', 'kizgin']];
   const BASIC = ['mutlu', 'uzgun', 'kizgin', 'korkmus'];
   const MID = BASIC.concat(['sasirmis', 'heyecanli']);
   const ALL = Object.keys(EMO);
@@ -383,7 +384,7 @@
     shareUnfair: 'Hmm, bak, herkes aynı sayıda almadı. Üzgün yüzlü arkadaşa bakalım. Çok olan tabaktan geri alalım mı?',
     shareDone: (s) => `Herkese ${SAYI[s.n / s.friends.length]} ${ITEMS[s.item].name}! Adil paylaştın, herkes mutlu.`,
 
-    colorDone: 'Ne güzel bir resim! Galerine ekledim.',
+    colorDone: 'Ne güzel bir resim! Boyama defterine ekledim.',
   };
 
   /* Seslendirilecek bütün cümleler (ses dosyası üretimi için) */

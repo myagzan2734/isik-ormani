@@ -9,6 +9,9 @@
   const KEY = 'isikOrmani.v1';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
   const P = Object.assign({ done: [], gallery: [], seenIntro: false }, load());
+  // Bozuk ya da eski kayıt oyunu açılmaz hâle getirmesin
+  P.done = Array.isArray(P.done) ? [...new Set(P.done)].filter((n) => Number.isInteger(n) && n >= 1 && n <= TOTAL) : [];
+  P.gallery = Array.isArray(P.gallery) ? P.gallery.filter((g) => g && A.PICS[g.pic] && Array.isArray(g.fills)) : [];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { /* depolama kapalı */ } };
   const isDone = (n) => P.done.includes(n);
   const nextLevel = () => { for (let n = 1; n <= TOTAL; n++) if (!isDone(n)) return n; return null; };
@@ -40,11 +43,11 @@
   let ac = null;
   function audio() {
     if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } }
-    if (ac && ac.state === 'suspended') ac.resume();
+    if (ac && ac.state !== 'running') ac.resume(); // iOS'ta arama sonrası 'interrupted' olabilir
     return ac;
   }
   function tone(fr, d = 0.35, type = 'sine', vol = 0.15, when = 0) {
-    if (!soundOn) return; const a = audio(); if (!a) return;
+    if (!soundOn || document.hidden) return; const a = audio(); if (!a) return;
     const t = a.currentTime + when, o = a.createOscillator(), g = a.createGain();
     o.type = type; o.frequency.value = fr;
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + d);
@@ -153,7 +156,7 @@
     const tok = ++speakTok; let fired = false;
     const fin = () => { if (fired || tok !== speakTok) return; fired = true; pitiEl.classList.remove('talk'); if (cb) cb(); };
     pitiEl.classList.add('talk');
-    const spoke = soundOn && speakTTS(text, fin);
+    const spoke = soundOn && !document.hidden && speakTTS(text, fin); // arka plandayken konuşma
     if (!spoke) stopTTS();
     // Güvenlik: konuşma bitti haberi gelmezse oyun yine devam etsin
     setTimeout(fin, spoke ? 3000 + text.length * 110 : 900 + text.length * 45);
@@ -202,7 +205,12 @@
   $('#piti').innerHTML = A.piti();
   $('#bookIc').innerHTML = A.icon('color');
   $('#finalBadge').innerHTML = A.piti();
-  function goHome() { show('s-home'); bubble.textContent = 'Merhaba! Ben Pıtı.'; stopTTS(); }
+  function goHome() {
+    show('s-home'); stopTTS();
+    speakTok++; // yarım kalan cümlenin devamı (ör. haritaya geçiş) çalışmasın
+    pitiEl.classList.remove('talk');
+    lastLine = bubble.textContent = 'Merhaba! Ben Pıtı.';
+  }
   $('#playBtn').addEventListener('click', () => { audio(); loadVoices(); sfx.twinkle(); if (!checkedIn) checkin(); else goMap(); });
   $('#bookBtn').addEventListener('click', () => { audio(); loadVoices(); sfx.pop(); openBook(true); });
 
@@ -494,7 +502,11 @@
       if (my !== runId || finished) return;
       if (basket === 0) { sfx.soft(); say(T.shareEmpty); return; }
       basket--; counts[idx]++; tone(620 + counts[idx] * 50, 0.15, 'triangle', 0.11);
-      render(); say(C.SAYI[counts[idx]], check);
+      render();
+      // Son parça konduğunda sonuç hemen belli olur; hızlı fazladan dokunuş kutlamayı kesmesin
+      const fair = basket === 0 && counts.every((x) => x === counts[0]);
+      if (fair) finished = true;
+      say(C.SAYI[counts[idx]], fair ? celebrate : check);
     }
     function remove(idx) {
       if (my !== runId || finished || counts[idx] === 0) return;
@@ -520,10 +532,12 @@
     }
     function check() {
       if (my !== runId || finished || basket !== 0) return;
-      if (counts.every((x) => x === counts[0])) {
-        finished = true; sfx.yay(); sparkleAt(platesEl, 14);
-        say(T.shareDone(cfg), () => finishLevel(cfg.friends[0]));
-      } else { sfx.soft(); say(T.shareUnfair); }
+      sfx.soft(); say(T.shareUnfair);
+    }
+    function celebrate() {
+      if (my !== runId) return;
+      sfx.yay(); sparkleAt(platesEl, 14);
+      say(T.shareDone(cfg), () => my === runId && finishLevel(cfg.friends[0]));
     }
   }
 
@@ -535,6 +549,7 @@
     const my = runId, pic = A.PICS[pi];
     const fills = opts.fills ? opts.fills.slice() : pic.regions.map(() => '#ffffff');
     const hist = [];
+    let finished = false; // "Bitti"den sonra dokunuşlar kutlamayı kesmesin
     const canvas = $('#canvas'), doneBtn = $('#colorDoneBtn');
     canvas.innerHTML = A.picture(pi, fills);
     const colored = () => fills.filter((x) => x !== '#ffffff').length;
@@ -545,23 +560,24 @@
     C.COLORS.forEach((col, i) => {
       const b = document.createElement('button'); b.className = 'sw' + (i === colorIdx ? ' on' : '');
       b.style.setProperty('--c', col.c); b.setAttribute('aria-label', col.n);
-      b.addEventListener('click', () => { colorIdx = i; pal.querySelectorAll('.sw').forEach((s, k) => s.classList.toggle('on', k === i)); tone(700 + i * 40, 0.12, 'triangle', 0.08); say(col.n); });
+      b.addEventListener('click', () => { if (finished) return; colorIdx = i; pal.querySelectorAll('.sw').forEach((s, k) => s.classList.toggle('on', k === i)); tone(700 + i * 40, 0.12, 'triangle', 0.08); say(col.n); });
       pal.appendChild(b);
     });
     canvas.onclick = (e) => {
-      const r = e.target.closest('.rg'); if (!r || my !== runId) return;
+      const r = e.target.closest('.rg'); if (!r || finished || my !== runId) return;
       const i = +r.dataset.i, col = C.COLORS[colorIdx].c;
       if (fills[i] === col) return;
       hist.push([i, fills[i]]); fills[i] = col; r.setAttribute('fill', col);
       tone(520 + (i % 6) * 60, 0.14, 'sine', 0.08); refresh();
     };
     $('#undoBtn').onclick = () => {
+      if (finished) return;
       const h = hist.pop(); if (!h) return;
       fills[h[0]] = h[1]; canvas.querySelector(`.rg[data-i="${h[0]}"]`).setAttribute('fill', h[1]); sfx.pop(); refresh();
     };
     doneBtn.onclick = () => {
-      if (my !== runId) return;
-      doneBtn.hidden = true;
+      if (my !== runId || finished) return;
+      finished = true; doneBtn.hidden = true;
       const id = opts.galleryId || Date.now();
       P.gallery = P.gallery.filter((g) => g.id !== id);
       P.gallery.unshift({ id, pic: pi, fills: fills.slice() });
@@ -651,6 +667,14 @@
   });
   [gate, panel].forEach((o) => o.addEventListener('click', (e) => { if (e.target === o) o.hidden = true; }));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { gate.hidden = true; panel.hidden = true; } });
+
+  /* Android geri tuşu (MainActivity çağırır): oyun içinde bir adım geri gider.
+   * false dönerse ana sayfadayız demektir; uygulama arka plana alınır. */
+  window.__back = () => {
+    if (!gate.hidden || !panel.hidden) { gate.hidden = true; panel.hidden = true; return true; }
+    if (backFn) { sfx.pop(); backFn(); return true; }
+    return $('#s-home').hidden; // ödül ekranında geri tuşu bir şey yapmaz
+  };
 
   updatePills();
   // geliştirme ve test için
